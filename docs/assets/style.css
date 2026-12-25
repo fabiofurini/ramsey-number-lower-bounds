@@ -296,3 +296,17 @@ sub{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;bott
 @media(max-width:760px){.hero-authors{font-size:17px}}
 .project-section .eyebrow{margin-bottom:0}.authors li a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}.authors li a:hover{color:var(--red);text-decoration-color:var(--red)}
 .site-footer a.author{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+
+/* Multicolour page: a third colour class, example panels and wider result rows. */
+.distance-cell.ochre{background:#dcb45a;color:var(--ink)}
+.swatch.ochre{background:#dcb45a}
+.colour-panels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:34px 0 0}
+.colour-panels figure{margin:0}
+.colour-panels svg{display:block;width:100%;height:auto}
+.colour-panels figcaption{font-size:13px;line-height:1.7;color:var(--muted);text-align:center}
+.colour-panels strong{color:var(--ink)}
+.multicolour-table td small{display:block;white-space:normal;max-width:310px;font-size:12px;line-height:1.55;color:var(--muted);margin-top:4px}
+@media(max-width:760px){.colour-panels{grid-template-columns:1fr;gap:22px}.colour-panels svg{max-width:280px;margin:auto}}
+.multicolour-table tbody td:nth-child(2){color:var(--red)}
+.multicolour-table tbody td:nth-child(3){color:var(--ink)}
+.site-header nav .nav-github{white-space:nowrap}

@@ -14,6 +14,8 @@ The files in this directory are the website source and the published website. Th
 - `witness.html?m=3&n=13`: visual witness page, colour selection, zoom, distance inspection, SVG image export and certificate download.
 - `assets/witness-data.js`: 26 study and classical witness distance sets; rebuild with `python3 website-tools/build_witness_data.py`.
 - `results.html`: all 25 results and certificate links in static HTML; JavaScript adds the distance inspector and compact table view.
+- `multicolour.html`: new lower bounds for R(3,3,k) with the date of each one, a three-colour distance inspector and certificate links. Presented as ongoing research outside the paper.
+- `assets/multicolour.js` and `assets/multicolour-data.js`: the inspector of that page and its data, generated from the certificates.
 - `method.html`: the mathematical and computational method.
 - `assets/style.css`: shared layout, colours, fonts and responsive rules.
 - `assets/app.js`: homepage builder and colouring laboratory.
@@ -26,7 +28,7 @@ The files in this directory are the website source and the published website. Th
 
 On GitHub, open a file, choose **Edit**, make the change and commit it to `main`. GitHub Pages publishes `main` → `/docs` automatically. The deployment status is visible under the repository’s **Actions** tab and **Settings → Pages**. Keep `.nojekyll`: this is a static HTML website.
 
-The `gallery/`, `results/`, `known-numbers/`, `distance-colourings/` and `method/` directories provide short URL redirects; edit the corresponding `.html` files above for the actual page content.
+The `gallery/`, `results/`, `known-numbers/`, `multicolour/`, `distance-colourings/` and `method/` directories provide short URL redirects; edit the corresponding `.html` files above for the actual page content.
 
 After changing a CSS or JavaScript asset locally, run `python3 website-tools/version_assets.py` and commit the updated HTML files together with the assets. This refreshes their URLs so browsers load the matching version instead of reusing an older cached script or stylesheet.
 
@@ -69,6 +71,17 @@ python3 website-tools/version_assets.py
 This reads the existing certificate-derived `data.js` and `witness-data.js`, regenerates the result rows and gallery SVGs, and checks that the gallery colours agree with the witness distances. It preserves the rest of the HTML. The figures retain the research material's CC BY-NC-SA 4.0 licence. `build_data.py` also refreshes this static content when it rebuilds the data.
 
 With JavaScript disabled, every result row and certificate link remains visible, gallery links open the standalone SVG figures, and mobile navigation uses ordinary links. With JavaScript enabled, the existing six-row table, distance inspector and interactive witness links remain available. The initial “Browse all 25 results” link opens the full table.
+
+## Add a multicolour lower bound
+
+Copy the certificate to `docs/certificates/multicolour/`, check it with `verify.cpp` in the same folder, add a row to `bounds.csv` (with the date on which the bound was found) and run:
+
+```bash
+python3 website-tools/build_multicolour.py
+python3 website-tools/version_assets.py
+```
+
+The number of new bounds and their date also appear in the text of `multicolour.html`; update them by hand.
 
 ## Regenerate certificate data
 
