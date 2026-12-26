@@ -2,6 +2,7 @@ k,vertices,lower_bound,previous_lower_bound,date_found,previous_source,certifica
 15,286,287,278,2026-12-25,"Dauth, preprint, October 2026",R_3_3_15_t286.txt
 16,319,320,293,2026-12-25,"Survey DS1.18, constructions of Section 6.2",R_3_3_16_t319.txt
 17,355,356,325,2026-12-25,"Survey DS1.18, constructions of Section 6.2",R_3_3_17_t355.txt
+18,369,370,369,2026-12-26,"Survey construction with R(3,17) ≥ 93 (listed in the register of Ramsey witnesses)",R_3_3_18_t369.txt
 19,410,411,401,2026-12-25,"Survey construction with R(3,18) ≥ 101 (Galyavin, November 2026)",R_3_3_19_t410.txt
 20,434,435,433,2026-12-25,"Survey construction with R(3,19) ≥ 109 (Liu, December 2026)",R_3_3_20_t434.txt
 21,482,483,457,2026-12-25,"Survey construction with R(3,20) ≥ 115 (Liu, December 2026)",R_3_3_21_t482.txt
