@@ -3,21 +3,21 @@
   const $ = id => document.getElementById(id);
   const format = n => n.toLocaleString('en-GB');
   const names=['blue','ochre','red'],rows=RAMSEY_MULTICOLOUR;
-  for(const row of rows){
-    const option=document.createElement('option');option.value=row.k;option.textContent=`R(3,3,${row.k}) · ${row.order} vertices`;
+  for(const [i,row] of rows.entries()){
+    const option=document.createElement('option');option.value=i;option.textContent=`R(3,${row.m},${row.k}) · ${row.order} vertices`;
     $('result-select').append(option);
   }
   const edgesAt=(row,d)=>d===row.order/2?row.order/2:row.order;
   function drawResult(){
-    const row=rows.find(x=>x.k===Number($('result-select').value));
-    $('result-formula').textContent=`R(3,3,${row.k}) ≥ ${row.bound}`;
-    $('result-explanation').textContent=`A three-colouring on ${row.order} vertices with no blue triangle, no ochre triangle and no red clique of order ${row.k}. Found on ${row.date}; the best lower bound known before was ${row.previous}.`;
+    const row=rows[Number($('result-select').value)];
+    $('result-formula').textContent=`R(3,${row.m},${row.k}) ≥ ${row.bound}`;
+    $('result-explanation').textContent=`A three-colouring on ${row.order} vertices with no blue triangle, no ochre ${row.m===3?'triangle':`clique of order ${row.m}`} and no red clique of order ${row.k}. Found on ${row.date}; the best lower bound known before was ${row.previous}.`;
     $('result-order').textContent=format(row.order);
     $('result-edges').textContent=format(row.order*(row.order-1)/2);
     $('result-distances').textContent=format(row.distances.length);
     $('certificate-link').href=`certificates/multicolour/${row.certificate}`;
     $('certificate-link').setAttribute('download',row.certificate);
-    $('red-target').textContent=row.k;
+    $('ochre-target').textContent=row.m;$('red-target').textContent=row.k;
     $('distance-total').textContent=`${row.distances.length} DISTANCES`;
     names.forEach((name,i)=>{$(`${name}-count`).textContent=row.distances.filter(c=>c===i).length;});
     $('distance-info').textContent='Each cell is a circular distance. Select one to inspect its role.';

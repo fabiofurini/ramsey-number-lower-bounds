@@ -14,7 +14,7 @@ The files in this directory are the website source and the published website. Th
 - `witness.html?m=3&n=13`: visual witness page, colour selection, zoom, distance inspection, SVG image export and certificate download.
 - `assets/witness-data.js`: 26 study and classical witness distance sets; rebuild with `python3 website-tools/build_witness_data.py`.
 - `results.html`: all 25 results and certificate links in static HTML; JavaScript adds the distance inspector and compact table view.
-- `multicolour.html`: new lower bounds for R(3,3,k) with the date of each one, a three-colour distance inspector and certificate links. Presented as ongoing research outside the paper.
+- `multicolour.html`: new lower bounds for R(3,3,k) and R(3,4,k) with the date of each one, a three-colour distance inspector and certificate links. Presented as ongoing research outside the paper.
 - `assets/multicolour.js` and `assets/multicolour-data.js`: the inspector of that page and its data, generated from the certificates.
 - `method.html`: the mathematical and computational method.
 - `assets/style.css`: shared layout, colours, fonts and responsive rules.
