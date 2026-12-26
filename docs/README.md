@@ -14,7 +14,7 @@ The files in this directory are the website source and the published website. Th
 - `witness.html?m=3&n=13`: visual witness page, colour selection, zoom, distance inspection, SVG image export and certificate download.
 - `assets/witness-data.js`: 26 study and classical witness distance sets; rebuild with `python3 website-tools/build_witness_data.py`.
 - `results.html`: all 25 results and certificate links in static HTML; JavaScript adds the distance inspector and compact table view.
-- `multicolour.html`: new lower bounds for R(3,3,k) and R(3,4,k) with the date of each one, a three-colour distance inspector and certificate links. Presented as ongoing research outside the paper.
+- `multicolour.html`: circulant colourings for R(3,3,k) and R(3,4,k) compared with the best known lower bounds, a three-colour distance inspector and certificate links. Presented as ongoing research outside the paper.
 - `assets/multicolour.js` and `assets/multicolour-data.js`: the inspector of that page and its data, generated from the certificates.
 - `method.html`: the mathematical and computational method.
 - `assets/style.css`: shared layout, colours, fonts and responsive rules.
@@ -72,7 +72,7 @@ This reads the existing certificate-derived `data.js` and `witness-data.js`, reg
 
 With JavaScript disabled, every result row and certificate link remains visible, gallery links open the standalone SVG figures, and mobile navigation uses ordinary links. With JavaScript enabled, the existing six-row table, distance inspector and interactive witness links remain available. The initial “Browse all 25 results” link opens the full table.
 
-## Add a multicolour lower bound
+## Add a multicolour colouring
 
 Copy the certificate to `docs/certificates/multicolour/`, check it with `verify.cpp` in the same folder, add a row to `bounds.csv` (with the date on which the bound was found) and run:
 
@@ -81,7 +81,7 @@ python3 website-tools/build_multicolour.py
 python3 website-tools/version_assets.py
 ```
 
-The number of new bounds and their date also appear in the text of `multicolour.html`; update them by hand.
+The number of colourings and their dates also appear in the text of `multicolour.html`; update them by hand. Before calling a bound new, compare it with the [Ramsey Graph Repository](https://www.ramseygraphs.org/numbers) and with Beisel's copy construction, and update `best_known_lower_bound`.
 
 ## Regenerate certificate data
 

@@ -68,18 +68,18 @@ def build(check=False):
     for row in bounds:
         m, k, order, bound = (int(row[c]) for c in ('m', 'k', 'vertices', 'lower_bound'))
         found, targets, classes = read_certificate(FOLDER / row['certificate'])
-        assert found == order == bound - 1 and targets == [3, m, k] and bound > int(row['previous_lower_bound'])
+        assert found == order == bound - 1 and targets == [3, m, k]
         day = date.fromisoformat(row['date_found'])
         shown = f'{day.day} {day:%B %Y}'
-        data.append({'m': m, 'k': k, 'order': order, 'bound': bound, 'previous': int(row['previous_lower_bound']), 'date': shown,
+        data.append({'m': m, 'k': k, 'order': order, 'bound': bound, 'best': int(row['best_known_lower_bound']), 'date': shown,
                      'certificate': row['certificate'],
                      'distances': [next(i for i, c in enumerate(classes) if d in c) for d in range(1, order // 2 + 1)]})
         name = escape(row['certificate'], quote=True)
         rows.append(f'<tr><td data-label="Ramsey number">R(3,{m},{k})</td>'
-                    f'<td data-label="New lower bound"><strong>R(3,{m},{k}) ≥ {bound}</strong></td>'
+                    f'<td data-label="Our lower bound"><strong>R(3,{m},{k}) ≥ {bound}</strong></td>'
                     f'<td data-label="Found on"><time datetime="{row["date_found"]}">{shown}</time></td>'
-                    f'<td data-label="Best bound known before">{row["previous_lower_bound"]}'
-                    f'<small>{escape(row["previous_source"])}</small></td>'
+                    f'<td data-label="Best known lower bound">{row["best_known_lower_bound"]}'
+                    f'<small>{escape(row["best_known_source"])}</small></td>'
                     f'<td data-label="Vertices">{order}</td>'
                     f'<td data-label="Download"><a href="certificates/multicolour/{name}" download="{name}" '
                     f'aria-label="Download the certificate for R(3,{m},{k})">Certificate ↓</a></td></tr>')

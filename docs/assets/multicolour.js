@@ -11,7 +11,7 @@
   function drawResult(){
     const row=rows[Number($('result-select').value)];
     $('result-formula').textContent=`R(3,${row.m},${row.k}) ≥ ${row.bound}`;
-    $('result-explanation').textContent=`A three-colouring on ${row.order} vertices with no blue triangle, no ochre ${row.m===3?'triangle':`clique of order ${row.m}`} and no red clique of order ${row.k}. Found on ${row.date}; the best lower bound known before was ${row.previous}.`;
+    $('result-explanation').textContent=`A three-colouring on ${row.order} vertices with no blue triangle, no ochre ${row.m===3?'triangle':`clique of order ${row.m}`} and no red clique of order ${row.k}. Found on ${row.date}. The best known lower bound is ${row.best}.`;
     $('result-order').textContent=format(row.order);
     $('result-edges').textContent=format(row.order*(row.order-1)/2);
     $('result-distances').textContent=format(row.distances.length);
