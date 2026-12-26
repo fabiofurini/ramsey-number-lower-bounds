@@ -310,3 +310,39 @@ sub{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;bott
 .multicolour-table tbody td:nth-child(2){color:var(--red)}
 .multicolour-table tbody td:nth-child(3){color:var(--ink)}
 .site-header nav .nav-github{white-space:nowrap}
+
+@media(max-width:760px){code{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+/* Light/dark switch, created by theme.js */
+.theme-toggle{display:flex;align-items:center;justify-content:center;gap:7px;margin-left:auto;min-width:36px;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1;cursor:pointer}
+.theme-toggle:hover{border-color:var(--red);color:var(--red)}
+@media(min-width:761px){.site-header nav{margin-left:auto}.theme-toggle{order:3;margin-left:0}}
+@media(max-width:1200px){.theme-name{display:none}}
+/* Dark theme: screen only, so that pages always print dark on white */
+@media screen{
+:root[data-theme=dark]{color-scheme:dark;--bg:#161a17;--paper:#1e231f;--ink:#ece9e0;--muted:#a9aea4;--line:#363d37;--red:#e88fa0;--red-soft:#38232a;--blue:#8fb6da;--blue-soft:#1f2c38;--green:#93c2a5;--red-fill:#b23e57;--blue-fill:#47759f;--band:#1b201c;--panel:#222823;--edge:#454d46}
+[data-theme=dark] .site-header{background:rgba(22,26,23,.96)}
+[data-theme=dark] :is(.research-strip,.results-section,.project-section,.reference-circulant){background:var(--band)}
+[data-theme=dark] :is(.explorer-sidebar,.builder-controls,.circulant-note,.equation,.method-distinction,.circulant-summary,.gallery-worked-example){background:var(--panel)}
+[data-theme=dark] :is(.site-header nav .nav-github,.secondary,.explorer select,.result-story select,.distance-panel,.authors,.resource-links,thead,td,.builder-distance,.paper-results-table tr){border-color:var(--edge)}
+[data-theme=dark] :is(.secondary:hover,tbody tr:hover,.gallery-colour:hover){background:#262d27}
+[data-theme=dark] .gallery-card:hover{border-color:#6d7f88}
+[data-theme=dark] .method-prose p{color:#c3c7bd}
+[data-theme=dark] :is(.primary,.distance-button.red,.distance-cell.red,.swatch.red){background:var(--red-fill)}
+[data-theme=dark] .primary:hover{background:#c24a64}
+[data-theme=dark] :is(.distance-button.blue,.distance-cell.blue,.swatch.blue){background:var(--blue-fill)}
+[data-theme=dark] .builder-distance[aria-pressed=true]{background:var(--blue-fill);border-color:var(--blue-fill)}
+[data-theme=dark] .distance-cell.ochre{color:#222923}
+[data-theme=dark] .explorer-status{background:#1f2d24;border-color:#3b5445}
+[data-theme=dark] .explorer-status.invalid{background:var(--red-soft);border-color:#68404a}
+[data-theme=dark] .hero-orbit{background:radial-gradient(circle,rgba(70,78,68,.4),transparent 69%)}
+[data-theme=dark] .hero-linear{background:radial-gradient(ellipse at center,#464e4466,transparent 70%)}
+[data-theme=dark] svg [stroke="#992d43"]{stroke:#e2788c}
+[data-theme=dark] svg :is([stroke="#416b91"],[stroke="#2e5e86"]){stroke:#7fadd6}
+[data-theme=dark] svg [stroke="#b3862b"]{stroke:#dcb45a}
+[data-theme=dark] svg :is([stroke="#dddcd1"],[stroke="#d2cdbf"]){stroke:#4b534c}
+[data-theme=dark] svg [fill="#992d43"]{fill:#e2788c}
+[data-theme=dark] svg [fill="#2e5e86"]{fill:#7fadd6}
+[data-theme=dark] svg [fill="#3b5360"]{fill:#c9d3d8}
+[data-theme=dark] .gallery-pair img{filter:invert(1) hue-rotate(180deg)}
+}

@@ -37,8 +37,11 @@
  $('witness-zoom-in').addEventListener('click',()=>setZoom(zoom+.5));$('witness-zoom-out').addEventListener('click',()=>setZoom(zoom-.5));
  $('witness-reset-view').addEventListener('click',()=>{selected=null;$('witness-edges').value='blue';setZoom(1);draw();});
  function downloadImage(original,colour){
+  // The image has a light background: read the light colours even when the page is dark.
+  const root=document.documentElement,theme=root.dataset.theme;delete root.dataset.theme;
   const copy=original.cloneNode(true),elements=original.querySelectorAll('*'),clones=copy.querySelectorAll('*');
   elements.forEach((element,i)=>{const style=getComputedStyle(element);for(const property of ['fill','stroke','stroke-width','stroke-dasharray','opacity','font-size','font-family'])clones[i].style.setProperty(property,style.getPropertyValue(property));});
+  if(theme)root.dataset.theme=theme;
   copy.removeAttribute('id');copy.setAttribute('xmlns','http://www.w3.org/2000/svg');copy.setAttribute('width','900');copy.setAttribute('height','900');copy.style.width='900px';copy.style.background='#fffefa';const background=document.createElementNS('http://www.w3.org/2000/svg','rect');background.setAttribute('width','900');background.setAttribute('height','900');background.setAttribute('fill','#fffefa');copy.prepend(background);
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));
   const link=document.createElement('a');link.href=url;link.download=`R_${graph.m}_${graph.n}_${N}_vertices_${colour}.svg`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
