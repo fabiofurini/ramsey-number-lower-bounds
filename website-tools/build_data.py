@@ -105,8 +105,10 @@ def main():
     (DIST / "assets/data.js").write_text("window.RAMSEY_DATA = " + json.dumps(data, ensure_ascii=False) + ";\n")
     out = io.StringIO()
     writer = csv.writer(out)
-    writer.writerow(["m", "n", "vertices", "lower_bound", "certificate"])
-    writer.writerows([3, x["n"], x["order"], x["bound"], x["certificate"]] for x in rows)
+    writer.writerow(["m", "n", "vertices", "lower_bound", "certificate", "best_known_lower_bound", "best_known_source"])
+    from build_static_content import read_best_known
+    best = read_best_known()
+    writer.writerows([3, x["n"], x["order"], x["bound"], x["certificate"], best[x["n"]]["best_known_lower_bound"], best[x["n"]]["source"]] for x in rows)
     (DIST / "certificates/results.csv").write_text(out.getvalue())
     shutil.copy2(REPO / "lower-bounds/LICENSE", DIST / "certificates/LICENSE.txt")
     shutil.copy2(REPO / "LICENSE", DIST / "assets/SOFTWARE-LICENSE.txt")

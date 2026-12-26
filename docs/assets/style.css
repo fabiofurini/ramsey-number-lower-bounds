@@ -287,7 +287,7 @@ sub{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;bott
  .paper-results-table td:first-child{grid-column:1;grid-row:1;font-size:21px}
  .paper-results-table td:nth-child(2){grid-column:1;grid-row:2}
  .paper-results-table td:nth-child(3){grid-column:2;grid-row:1;font-size:16px}
- .paper-results-table td:last-child{grid-column:2;grid-row:2;font-size:14px}
+ .paper-results-table td:nth-child(4){grid-column:2;grid-row:2}.paper-results-table td:last-child{grid-column:1/-1;grid-row:3;font-size:14px}
 }
 
 /* authors under the page title */
@@ -349,3 +349,4 @@ sub{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;bott
 [data-theme=dark] svg [fill="#3b5360"]{fill:#c9d3d8}
 [data-theme=dark] .gallery-pair img{filter:invert(1) hue-rotate(180deg)}
 }
+.bound-source{color:var(--muted);font-size:.88em;margin-left:6px}.bound-source a{text-decoration:underline;text-underline-offset:3px}

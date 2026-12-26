@@ -4,6 +4,7 @@ Run after editing/rebuilding data.js. --check verifies that tracked output is cu
 The SVG figures retain the research material's CC BY-NC-SA 4.0 licence.
 """
 import argparse
+import csv
 from html import escape
 import hashlib
 import json
@@ -13,6 +14,12 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
+BEST_KNOWN = ROOT / 'lower-bounds/best-known-lower-bounds.csv'  # edited by hand when the literature changes
+
+
+def read_best_known():
+    with BEST_KNOWN.open() as stream:
+        return {int(row['n']): row for row in csv.DictReader(stream)}
 
 
 def read_data(filename, assignment):
@@ -64,10 +71,17 @@ def build_static_content(check=False):
     assert len(data['results']) == 25
     output = {}
     rows = []
+    best_known = read_best_known()
     for row in data['results']:
+        best = best_known[row['n']]
+        assert int(best['best_known_lower_bound']) >= row['bound']
+        source = escape(best['source'])
+        if best['url']:
+            source = f'<a href="{escape(best["url"], quote=True)}">{source}</a>'
         certificate = escape(row['certificate'], quote=True)
         rows.append(f'<tr><td data-label="Ramsey number">R(3,{row["n"]})</td><td data-label="Vertices">{row["order"]:,}</td>'
-                    f'<td data-label="Proven lower bound">R(3,{row["n"]}) ≥ {row["bound"]}</td><td data-label="Download">'
+                    f'<td data-label="Proven lower bound">R(3,{row["n"]}) ≥ {row["bound"]}</td>'
+                    f'<td data-label="Best known (Dec 2026)"><strong>{best["best_known_lower_bound"]}</strong> <span class="bound-source">{source}</span></td><td data-label="Download">'
                     f'<a href="certificates/{certificate}" download="{certificate}" '
                     f'aria-label="Download the certificate for R(3,{row["n"]})">Certificate ↓</a></td></tr>')
     page = DOCS / 'results.html'

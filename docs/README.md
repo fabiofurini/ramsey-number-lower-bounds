@@ -13,7 +13,7 @@ The files in this directory are the website source and the published website. Th
 - `assets/gallery/`: 22 generated SVG figures, also viewable directly without JavaScript.
 - `witness.html?m=3&n=13`: visual witness page, colour selection, zoom, distance inspection, SVG image export and certificate download.
 - `assets/witness-data.js`: 26 study and classical witness distance sets; rebuild with `python3 website-tools/build_witness_data.py`.
-- `results.html`: all 25 results and certificate links in static HTML; JavaScript adds the distance inspector and compact table view.
+- `results.html`: all 25 results, the best known bounds (from `lower-bounds/best-known-lower-bounds.csv`) and certificate links in static HTML; JavaScript adds the distance inspector and compact table view.
 - `multicolour.html`: circulant colourings for R(3,3,k) and R(3,4,k) compared with the best known lower bounds, a three-colour distance inspector and certificate links. Presented as ongoing research outside the paper.
 - `assets/multicolour.js` and `assets/multicolour-data.js`: the inspector of that page and its data, generated from the certificates.
 - `method.html`: the mathematical and computational method.

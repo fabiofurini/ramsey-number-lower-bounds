@@ -30,7 +30,7 @@ class Page(HTMLParser):
         if tag == 'tr' and self.result_table:
             assert 'hidden' not in attrs
             self.rows.append({'text': '', 'certificate': None})
-        if tag == 'a' and self.result_table:
+        if tag == 'a' and self.result_table and attrs['href'].startswith('certificates/'):
             self.rows[-1]['certificate'] = urlsplit(attrs['href']).path
         if tag == 'img' and attrs.get('src', '').startswith('assets/gallery/'):
             self.images.append(urlsplit(attrs['src']).path)
@@ -63,6 +63,9 @@ for row, source in zip(rows, expected):
     assert row['certificate'] == 'certificates/' + source['certificate']
     assert f'R(3,{n}) ≥ {bound}' in row['text'] and bound == order + 1
     assert certificate_header(DOCS / row['certificate'])[0] == order
+    best, by = int(source['best_known_lower_bound']), source['best_known_source']
+    assert best >= bound and (best == bound) == (by == 'this paper')
+    assert f' {best} ' in f" {row['text']} " and by in row['text']
 assert len(pages['gallery.html'].images) == 22
 ns = {'svg': 'http://www.w3.org/2000/svg'}
 for path in pages['gallery.html'].images:
