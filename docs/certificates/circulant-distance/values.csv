@@ -1,0 +1,32 @@
+m,n,circulant_number,circulant_evidence,circulant_first_source,distance_number,distance_evidence,ramsey_lower_bound,ramsey_upper_bound
+3,3,6,proof by hand,Kalbfleisch (1965),6,proof by hand,6,6
+3,4,9,proof by hand,Kalbfleisch (1965),9,proof by hand,9,9
+3,5,14,proof by hand,Kalbfleisch (1965),14,proof by hand,14,14
+3,6,17,proof by hand,Kalbfleisch (1965),17,certified,18,18
+3,7,22,proof by hand,Kalbfleisch (1965),22,certified,23,23
+3,8,27,certified,Kalbfleisch (1965),27,certified,28,28
+3,9,36,certified,Kalbfleisch (1965),36,certified,36,36
+3,10,39,certified,Harborth and Krause (2003),39,certified,40,41
+3,11,46,certified,Harborth and Krause (2003),46,certified,47,50
+3,12,49,certified,Harborth and Krause (2003),49,certified,53,59
+3,13,58,certified,Coniglio et al. (2026),58,certified,61,68
+3,14,64,certified,Coniglio et al. (2026),64,certified,67,77
+3,15,73,certified,Coniglio et al. (2026),73,certified,74,87
+3,16,79,certified,Coniglio et al. (2026),79,reproduced,82,97
+3,17,92,certified,Coniglio et al. (2026),92,reproduced,93,109
+3,18,98,certified,Coniglio et al. (2026),>=98,open,101,120
+3,19,106,certified,Coniglio et al. (2026),>=106,open,109,132
+3,20,111,certified,Coniglio et al. (2026),>=111,open,115,145
+4,4,18,proof by hand,Kalbfleisch (1965),18,proof by hand,18,18
+4,5,25,certified,Kalbfleisch (1965),25,certified,25,25
+4,6,34,certified,Harborth and Krause (2003),34,certified,36,40
+4,7,47,certified,Harborth and Krause (2003),47,certified,49,58
+4,8,52,certified,Harborth and Krause (2003),53,certified,59,79
+4,9,69,certified,Harborth and Krause (2003),69,certified,73,105
+4,10,92,reproduced,Harborth and Krause (2003),92,reproduced,92,135
+4,11,96,original source,Harborth and Krause (2003),97,original source,106,170
+5,5,42,certified,Harborth and Krause (2003),42,certified,43,46
+5,6,57,certified,Harborth and Krause (2003),57,certified,59,85
+5,7,80,reproduced,Harborth and Krause (2003),80,reproduced,80,133
+5,8,101,original source,Harborth and Krause (2003),101,original source,101,193
+6,6,102,certified,Harborth and Krause (2003),102,certified,102,160

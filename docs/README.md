@@ -16,6 +16,7 @@ The files in this directory are the website source and the published website. Th
 - `results.html`: all 25 results, the best known bounds (from `lower-bounds/best-known-lower-bounds.csv`) and certificate links in static HTML; JavaScript adds the distance inspector and compact table view.
 - `multicolour.html`: circulant colourings for R(3,3,k) and R(3,4,k) compared with the best known lower bounds, a three-colour distance inspector and certificate links. Presented as ongoing research outside the paper.
 - `assets/multicolour.js` and `assets/multicolour-data.js`: the inspector of that page and its data, generated from the certificates.
+- `certified-values.html`: circulant and distance Ramsey numbers with the evidence for each value, from the survey in preparation. Presented as ongoing research outside the paper.
 - `method.html`: the mathematical and computational method.
 - `assets/style.css`: shared layout, colours, fonts and responsive rules.
 - `assets/app.js`: homepage builder and colouring laboratory.
@@ -28,7 +29,7 @@ The files in this directory are the website source and the published website. Th
 
 On GitHub, open a file, choose **Edit**, make the change and commit it to `main`. GitHub Pages publishes `main` → `/docs` automatically. The deployment status is visible under the repository’s **Actions** tab and **Settings → Pages**. Keep `.nojekyll`: this is a static HTML website.
 
-The `gallery/`, `results/`, `known-numbers/`, `multicolour/`, `distance-colourings/` and `method/` directories provide short URL redirects; edit the corresponding `.html` files above for the actual page content.
+The `gallery/`, `results/`, `known-numbers/`, `certified-values/`, `multicolour/`, `distance-colourings/` and `method/` directories provide short URL redirects; edit the corresponding `.html` files above for the actual page content.
 
 After changing a CSS or JavaScript asset locally, run `python3 website-tools/version_assets.py` and commit the updated HTML files together with the assets. This refreshes their URLs so browsers load the matching version instead of reusing an older cached script or stylesheet.
 
@@ -71,6 +72,10 @@ python3 website-tools/version_assets.py
 This reads the existing certificate-derived `data.js` and `witness-data.js`, regenerates the result rows and gallery SVGs, and checks that the gallery colours agree with the witness distances. It preserves the rest of the HTML. The figures retain the research material's CC BY-NC-SA 4.0 licence. `build_data.py` also refreshes this static content when it rebuilds the data.
 
 With JavaScript disabled, every result row and certificate link remains visible, gallery links open the standalone SVG figures, and mobile navigation uses ordinary links. With JavaScript enabled, the existing six-row table, distance inspector and interactive witness links remain available. The initial “Browse all 25 results” link opens the full table.
+
+## Update a certified value
+
+Edit `docs/certificates/circulant-distance/values.csv` (and `colourings.csv`, checked by `check_colourings.py` in the same folder), then run `python3 website-tools/build_certified_values.py`. The numbers of values with each kind of evidence, the missing certificates and the date also appear in the text of `certified-values.html`; update them by hand.
 
 ## Add a multicolour colouring
 

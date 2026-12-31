@@ -350,3 +350,6 @@ sub{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;bott
 [data-theme=dark] .gallery-pair img{filter:invert(1) hue-rotate(180deg)}
 }
 .bound-source{color:var(--muted);font-size:.88em;margin-left:6px}.bound-source a{text-decoration:underline;text-underline-offset:3px}
+/* Certified values: symbols keep their case, and the last column is a value, not a link. */
+.certified-table th{text-transform:none}.certified-table td:last-child{text-align:left;font-size:15px}
+@media(max-width:760px){.certified-table td:nth-child(3){grid-column:2;grid-row:2;font-size:16px}.certified-table td:last-child{grid-column:2;grid-row:1;font-size:16px}}
