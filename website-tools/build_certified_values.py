@@ -11,7 +11,7 @@ from build_static_content import replace_block
 
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
 FOLDER = DOCS / 'certificates/circulant-distance'
-EVIDENCE = {'proof by hand', 'certified', 'reproduced', 'original source', 'open'}
+EVIDENCE = {'proof by hand', 'certified', 'reproduced', 'not recomputed', 'open'}
 
 
 def main():
