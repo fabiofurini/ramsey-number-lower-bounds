@@ -5,7 +5,7 @@ m,n,vertices,lower_bound,certificate,best_known_lower_bound,best_known_source
 3,28,180,181,R_3_28_graphSize_180.clq,181,this paper
 3,29,193,194,R_3_29_graphSize_193.clq,194,this paper
 3,30,198,199,R_3_30_graphSize_198.clq,201,J. A. Liu
-3,31,209,210,R_3_31_graphSize_209.clq,211,J. A. Liu
+3,31,209,210,R_3_31_graphSize_209.clq,213,J. A. Liu
 3,32,218,219,R_3_32_graphSize_218.clq,221,J. A. Liu
 3,33,229,230,R_3_33_graphSize_229.clq,241,S. Suresh Kannan
 3,34,238,239,R_3_34_graphSize_238.clq,245,J. A. Liu

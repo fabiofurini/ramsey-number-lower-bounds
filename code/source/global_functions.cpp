@@ -135,172 +135,78 @@ void FILL_RAMSEY_LOOK_UP(data *RAMSEY_instance)
 /***********************************************************************************/
 {
 
-	RAMSEY_instance->LOOK_UP_RAMSEY=new int*[50];
+	// Entry [k-3][l-k] is a bound on R(k,l), for 3<=k<=10 and k<=l<50; 0 = no value.
+
+	// Upper bounds: Radziszowski, Small Ramsey Numbers, DS1 revision #18 (2026), Tables Ia, Ib and IIa.
+	// Those of Table Ib (k>=4) include values that DS1 reports as unpublished.
+	// R(3,l) for l>=24: Shearer, J. Combin. Theory B 53 (1991), alpha(G) >= t f(l-1) for triangle-free graphs of maximum
+	// degree at most l-1, with f(0)=1 and f(d)=(1+(d^2-d)f(d-1))/(d^2+1). Hence R(3,l) <= floor((l-1)/f(l-1))+1.
+	static const int UPPER[8][50]={
+		{6,9,14,18,23,28,36,41,50,59,68,77,87,97,109,120,132,145,157,171,185,209,224,240,256,273,290,307,325,343,362,381,401,421,442,463,484,506,528,551,574,597,621,645,670,695,720},//k=3, l=3..49
+		{18,25,40,58,79,105,135,170,210,256,307,364},//k=4, l=4..15
+		{46,85,133,193,282,381,511,672,860,1081,1341},//k=5, l=5..15
+		{160,270,423,651,944,1346,1855,2499,3301,4305},//k=6, l=6..15
+		{492,832,1368,2119,3197,4665,6653,9260,12635},//k=7, l=7..15
+		{1518,2662,4402,7040,10836,27485,41525,63609},//k=8, l=8..15
+		{4956,8675,14631,38832,64864},//k=9, l=9..13
+		{16064,45881,81123},//k=10, l=10..12
+	};
+
+	// Best lower bounds reported as of 31 December 2026: DS1 revision #18, https://www.ramseygraphs.org 
+	// (graphs still under review included) and https://github.com/jamesal1/ramsey_records.
+	// Used only with PARAM_K_CUTS=2, which is heuristic: an infeasible model then proves nothing.
+	static const int LOWER[8][50]={
+		{6,9,14,18,23,28,36,40,47,53,61,67,74,82,93,101,109,115,122,131,141,151,160,166,177,181,194,201,213,221,241,245,254,267,281,289,302,313,325,341,349,365,373,391,401,409,433},//k=3, l=3..49
+		{18,25,36,49,59,73,92,106,128,148,169,190,214,235,256,280,301,322,343,364,385,458,464,511,518,529,542,554,572,602,632,573,762,617,776,789,942,674,956,969,980,995,1012,1025,1042,1062},//k=4, l=4..49
+		{43,59,80,101,133,150,183,225,241,277,313,361,391,439,487,541,595,649,685,721,781,841,919,937,1129,1375,1833,966,1856,1873,1895,1915,1939,1963,1996,2016,2048,2092,2103,2142,2179,2229,2257,2317,2367},//k=5, l=5..49
+		{102,116,138,183,204,269,295,347,360,413,454,548,772,710,878,888,1070,1080,1101,1123,1148,1191,1191,1214,1260,1289,1923,1934,2569,1974,2598,2621,2647,2690,2708,2733,2778,2800,2866,2892,2946,2960,3011,3059},//k=6, l=6..49
+		{205,219,252,293,405,463,568,673,799,925,1054,1159,1282,1387,1495,1585,1690,1795,2635,2257,3121,1869,3158,3190,3221,3258,3349,3366,3398,3441,3554,3613,3781,3907,4075,4243,4327,4411,4600,4768,4852,5266,6148},//k=7, l=7..49
+		{282,329,349,461,523,817,835,877,992,1121,1290,1453,1566,1734,1965,2133,2301,2720,3193,2505,3236,3373,4111,3265,4154,4189,4264,4271,4726,4417,5209,4484,5629,4853,6049,4901,6385,6054,6805,5105,7897,6145},//k=8, l=8..49
+		{565,581,623,729,897,973,1225,1405,1621,1801,2089,2269,2593,2845,3061,3349,3565,3921,3321,4537,5353,8197,8503,3689,4017,4033,4201,4497,5713,5729,5769,5811,6465,6481,6521,6545,6721,6737,6777,6801,9793},//k=9, l=9..49
+		{798,816,862,1005,1219,1450,1723,2257,2281,2542,2815,3088,3361,3634,3907,4180,3989,4105,6421,4497,4861,4657,4675,6769,6787,6817,6869,6961,6981,7070,7122,9025,9043,9073,9125,9183,9281,9761,9779,13057},//k=10, l=10..49
+	};
+
+	int **R=new int*[50];
+	RAMSEY_instance->LOOK_UP_RAMSEY=R;
 	for(int i=0; i<50; i++)
 	{
-		RAMSEY_instance->LOOK_UP_RAMSEY[i]=new int[50];
+		R[i]=new int[50];
+		for(int j=0; j<50; j++){R[i][j]=-1;}
 	}
-
-	for(int i=0; i<50; i++)
-	{
-		for(int j=0; j<50; j++)
-		{
-			RAMSEY_instance->LOOK_UP_RAMSEY[i][j]=-1;
-		}
-	}
-
 
 	for(int i=1; i<50; i++)
 	{
-		RAMSEY_instance->LOOK_UP_RAMSEY[1][i]=1;
-		RAMSEY_instance->LOOK_UP_RAMSEY[2][i]=i;
+		R[1][i]=R[i][1]=1;
+		if(i>1){R[2][i]=R[i][2]=i;}
 	}
 
-
-	// Upper bounds updated from Radziszowski, Small Ramsey Numbers, DS1 revision #18 (2026), Table Ia/Ib.
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][3]=6;//opt
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][4]=9;//opt
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][5]=14;//opt
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][6]=18;//opt
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][7]=23;//opt
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][8]=28;//opt
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][9]=36;//opt
-
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][10]=41;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][11]=50;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][12]=59;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][13]=68;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][14]=77;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][15]=87;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][16]=97;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][17]=109;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][18]=120;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][19]=132;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][20]=145;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][21]=157;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][22]=171;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[3][23]=185;//UB
-
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][4]=18;//opt
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][5]=25;//opt
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][6]=40;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][7]=58;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][8]=79;//UB
-
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][9]=105;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][10]=135;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][11]=170;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][12]=210;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][13]=256;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][14]=307;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[4][15]=364;//UB
-
-
-	RAMSEY_instance->LOOK_UP_RAMSEY[5][5]=46;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[5][6]=85;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[5][7]=133;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[5][8]=193;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[5][9]=282;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[5][10]=381;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[5][11]=511;//UB
-
-
-	RAMSEY_instance->LOOK_UP_RAMSEY[6][6]=160;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[6][7]=270;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[6][8]=423;//UB
-	RAMSEY_instance->LOOK_UP_RAMSEY[6][9]=651;//UB
-
-
-	RAMSEY_instance->LOOK_UP_RAMSEY[7][7]=492;//UB
-
-	// Lower bounds updated from Radziszowski, Small Ramsey Numbers, DS1 revision #18 (2026), Tables Ia/IIa/IIb.
-	if(RAMSEY_instance->PARAM_K_CUTS==2)
+	// R(k,l) <= R(k-1,l)+R(k,l-1), with strict inequality if both terms are even (DS1, item 2.3.a)
+	for(int k=3; k<50; k++)
 	{
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][10]=40;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][11]=47;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][12]=53;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][13]=61;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][14]=67;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][15]=74;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][16]=82;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][17]=92;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][18]=100;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][19]=106;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][20]=111;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][21]=122;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][22]=131;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][23]=139;//LB
-
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][24]=143;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][25]=154;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][26]=161;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][27]=172;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][28]=179;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][29]=190;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][30]=197;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][31]=208;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][32]=217;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][33]=227;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][34]=234;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][35]=248;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][36]=255;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][37]=267;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][38]=278;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][39]=290;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][40]=298;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][41]=311;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][42]=320;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][43]=333;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][44]=339;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][45]=354;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[3][46]=362;//LB
-
-
-		RAMSEY_instance->LOOK_UP_RAMSEY[4][6]=36;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[4][7]=49;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[4][8]=59;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[4][9]=73;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[4][10]=92;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[4][11]=102;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[4][12]=128;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[4][13]=139;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[4][14]=148;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[4][15]=159;//LB
-
-
-		RAMSEY_instance->LOOK_UP_RAMSEY[5][5]=43;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[5][6]=59;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[5][7]=80;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[5][8]=101;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[5][9]=133;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[5][10]=149;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[5][11]=183;//LB
-
-		RAMSEY_instance->LOOK_UP_RAMSEY[6][6]=102;//LB
-		RAMSEY_instance->LOOK_UP_RAMSEY[7][7]=205;//LB
-	}
-
-
-	for(int i=0; i<50; i++)
-	{
-		for(int j=i+1; j<50; j++)
+		for(int l=k; l<50; l++)
 		{
-			RAMSEY_instance->LOOK_UP_RAMSEY[j][i]=RAMSEY_instance->LOOK_UP_RAMSEY[i][j];
+			int best=(k<=10) ? UPPER[k-3][l-k] : 0;
+			int a=R[k-1][l], b=R[k][l-1];
+			if(a!=-1 && b!=-1 && a<=500000000 && b<=500000000)
+			{
+				int c=a+b-((a%2==0 && b%2==0) ? 1 : 0);
+				if(best==0 || c<best){best=c;}
+			}
+			if(best>0){R[k][l]=R[l][k]=best;}
 		}
 	}
 
-
-	//		for(int i=1; i<11; i++)
-	//		{
-	//			for(int j=1; j<11; j++)
-	//			{
-	//				cout << RAMSEY_instance->LOOK_UP_RAMSEY[i][j] << "\t";
-	//			}
-	//			cout << endl;
-	//		}
-	//		cout << endl;
-
-
+	if(RAMSEY_instance->PARAM_K_CUTS==2)
+	{
+		for(int k=3; k<=10; k++)
+		{
+			for(int l=k; l<50; l++)
+			{
+				int best=max(LOWER[k-3][l-k],max(R[k-1][l],R[k][l-1]));//R(k,l) does not decrease in k and in l
+				R[k][l]=R[l][k]=best;
+			}
+		}
+	}
 }
 
 /***********************************************************************************/

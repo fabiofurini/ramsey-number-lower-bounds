@@ -6,13 +6,13 @@ reported in the paper's *Lower Bounds for Ramsey Numbers* section. Every
 bound improved on the best value previously obtained by other methods when the
 paper was submitted (August 2026).
 
-**Update, 26 December 2026.** 21 of the 25 bounds have since been improved by
+**Update, 31 December 2026.** 21 of the 25 bounds have since been improved by
 [J. A. Liu](https://github.com/jamesal1/ramsey_records) (20 values) and
 [S. Suresh Kannan](https://zenodo.org/records/24482782) ($n=33$). Ours are still
 the best we know of for $n=24,25,28,29$. The current values and their sources are
 in [`best-known-lower-bounds.csv`](best-known-lower-bounds.csv). With our
 [checker](../checker/README.md) we have verified Liu's graphs for
-$n=26,30,31,32$; the other graphs we have not verified.
+$n=26,30,32$; the other graphs we have not verified.
 
 Click a filename to open the certificate, or a figure link to open its
 circular-distance / adjacency matrix. See [`README.md`](README.md) for the
