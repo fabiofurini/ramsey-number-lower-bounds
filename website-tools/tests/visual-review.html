@@ -1,17 +1,20 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ramsey visual review</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden}iframe{width:100%;height:100%;border:0;display:block}</style></head><body><iframe title="Local website review"></iframe><script>
-const params=new URLSearchParams(location.search),section=params.get('section')||'home';
-const frame=document.querySelector('iframe');if(params.has('width'))frame.style.width=params.get('width')+'px';if(params.has('nojs'))frame.setAttribute('sandbox','allow-same-origin');const page=section.startsWith('distance')?'distance-colourings':section.startsWith('witness')?'witness':section.startsWith('gallery')?'gallery':section.startsWith('results')?'results':section.startsWith('known')?'known-numbers':section.startsWith('method')?'method':'index';frame.src='../../docs/'+page+'.html'+(page==='witness'?'?m='+(params.get('m')||'3')+'&n='+(params.get('n')||'13')+'&colour='+(params.get('colour')||'blue'):'');
+// One page of the website at a chosen width and theme, for screenshots. For example
+// visual-review.html?page=witness.html%3Fm%3D4%26n%3D8&width=375&theme=dark&at=witness-red-title&nojs
+const params=new URLSearchParams(location.search),frame=document.querySelector('iframe'),page=params.get('page')||'index.html';
+if(params.has('width'))frame.style.width=params.get('width')+'px';
+if(params.has('nojs'))frame.setAttribute('sandbox','allow-same-origin');
+if(params.has('theme'))localStorage.setItem('ramsey-theme',params.get('theme'));
+frame.src='../../docs/'+page;
 frame.addEventListener('load',()=>{
  const w=frame.contentWindow,d=frame.contentDocument;
  d.documentElement.style.scrollBehavior='auto';
  if(params.has('example')){const s=d.getElementById('example-select');s.value=params.get('example');s.dispatchEvent(new w.Event('change'));}
- const target=section==='method-metrics'?d.querySelector('.method-example'):section==='known-proof'?d.getElementById('circulant-proof-note'):section==='results-table'?d.getElementById('paper-results'):section==='witness-complement'?d.querySelector('.witness-red-section'):section==='known-comparison'?d.querySelector('.circulant-values'):section==='known-table'?d.getElementById('ordinary'):section==='known-circulant'?d.getElementById('circulant'):section==='distance-builder'||section==='builder'?d.getElementById('circulant-builder'):section==='intro'?d.getElementById('explore'):section==='distance-graph'?d.querySelector('.explorer-visual'):section==='distance-edit'||section==='edit'?d.querySelector('.editable-heading'):section==='gallery'?d.querySelector('.gallery-heading'):section==='results'?d.getElementById('results'):null;
- if(target)w.scrollTo({top:target.getBoundingClientRect().top+w.scrollY-110,behavior:'instant'});
- if(params.has('modal'))[...d.querySelectorAll('.gallery-card')].find(card=>card.querySelector('strong').textContent===params.get('modal'))?.click();
+ if(params.has('at'))d.getElementById(params.get('at')).scrollIntoView();
  setTimeout(()=>{
-  const offending=[...d.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>d.documentElement.clientWidth+1&&w.getComputedStyle(el).position!=='absolute'&&!el.closest('.table-scroll')).slice(0,12).map(el=>({tag:el.tagName,id:el.id,class:el.getAttribute('class'),right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width}));
-  const result={viewport:w.innerWidth,client:d.documentElement.clientWidth,frameWidth:frame.clientWidth,pageWidth:d.documentElement.scrollWidth,overflow:d.documentElement.scrollWidth>w.innerWidth,captionFont:d.querySelector('.art-label')?w.getComputedStyle(d.querySelector('.art-label')).fontSize:null,offending};
-  document.body.dataset.qa=JSON.stringify(result);document.body.dataset.ready='true';
+  const offending=[...d.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>d.documentElement.clientWidth+1&&w.getComputedStyle(el).position!=='absolute'&&!el.closest('.linear-scroll,.witness-scroll')).slice(0,12).map(el=>({tag:el.tagName,id:el.id,class:el.getAttribute('class'),right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width}));
+  document.body.dataset.qa=JSON.stringify({viewport:w.innerWidth,client:d.documentElement.clientWidth,frameWidth:frame.clientWidth,pageWidth:d.documentElement.scrollWidth,overflow:d.documentElement.scrollWidth>w.innerWidth,offending});
+  document.body.dataset.ready='true';
  },200);
 });
 </script></body></html>

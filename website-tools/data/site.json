@@ -1,0 +1,54 @@
+{
+  "base_url": "https://fabiofurini.github.io/ramsey-number-lower-bounds/",
+  "repository": "https://github.com/fabiofurini/ramsey-number-lower-bounds",
+  "survey_url": "https://www.cs.rit.edu/~spr/ElJC/sur.pdf",
+  "restricted_values_date": "2026-12-31",
+  "navigation": [
+    {"id": "explore", "label": "Explore", "home": "explore.html", "links": [
+      ["explore.html", "Overview"],
+      ["circulant-colourings.html", "Circulant colourings"],
+      ["distance-colourings.html", "Distance colourings"],
+      ["gallery.html", "Graph gallery"]]},
+    {"id": "numbers", "label": "Numbers & Bounds", "home": "classical-numbers.html", "links": [
+      ["classical-numbers.html", "Classical Ramsey numbers"],
+      ["restricted-numbers.html", "Circulant & distance numbers"],
+      ["lower-bounds.html", "Best known lower bounds"]]},
+    {"id": "research", "label": "Research", "home": "research.html", "links": [
+      ["research.html", "Overview"],
+      ["results.html", "Two-colour lower bounds"],
+      ["certified-values.html", "Certified Ramsey values"],
+      ["multicolour.html", "Multicolour Ramsey numbers"]]},
+    {"id": "methods", "label": "Methods", "home": "method.html", "links": [
+      ["method.html#mathematical-formulation", "Mathematical formulation"],
+      ["method.html#search-algorithms", "Search algorithms"],
+      ["method.html#verification-and-certificates", "Verification and certificates"]]},
+    {"id": "resources", "label": "Resources", "home": "resources.html", "links": [
+      ["resources.html#papers", "Papers and publications"],
+      ["resources.html#certificates", "Certificates and datasets"],
+      ["resources.html#software", "Software and reproducibility"],
+      ["resources.html#authors", "Authors"]]}
+  ],
+  "authors": [
+    {"name": "Stefano Coniglio", "url": "https://stefanoconiglio.github.io/", "affiliation": "University of Bergamo"},
+    {"name": "Fabio Furini", "url": "https://fabiofurini.github.io/", "affiliation": "Sapienza University of Rome"},
+    {"name": "Ivana Ljubić", "url": "https://ivanaljubic.github.io/", "affiliation": "WU Vienna"},
+    {"name": "Pablo San Segundo", "url": "https://portalcientifico.upm.es/en/ipublic/researcher/309908", "affiliation": "Universidad Politécnica de Madrid-CSIC"},
+    {"name": "Johannes Thürauf", "url": "https://johannesthuerauf.gitlab.io/", "affiliation": "University of Technology Nuremberg"},
+    {"name": "Emiliano Traversi", "url": "https://faculty.essec.edu/en/cv/traversi-emiliano/", "affiliation": "ESSEC Business School"}
+  ],
+  "papers": [
+    {
+      "id": "circulant-lower-bounds",
+      "title": "An Integer Programming Approach to Compute Lower Bounds for Ramsey Numbers Using Circulant Graphs",
+      "authors": ["Stefano Coniglio", "Fabio Furini", "Ivana Ljubić", "Pablo San Segundo", "Johannes Thürauf", "Emiliano Traversi"],
+      "year": 2026,
+      "status": "Submitted manuscript",
+      "status_detail": "Preprint of 19 August 2026, submitted for publication.",
+      "link": "https://arxiv.org/abs/2608.18769",
+      "link_label": "arXiv:2608.18769",
+      "results": [["results.html", "25 lower bounds on R(3,n)"], ["results.html#circulant-values", "Eight new circulant values"]],
+      "material": [["#certificates", "Graph certificates"], ["#software", "Solver and checker"]],
+      "bibtex": "@misc{coniglio_ramsey_lower_bounds,\n  author        = {Coniglio, Stefano and Furini, Fabio and Ljubi{\\'c}, Ivana and\n                   San Segundo, Pablo and Th{\\\"u}rauf, Johannes and Traversi, Emiliano},\n  title         = {An Integer Programming Approach to Compute Lower Bounds for\n                   Ramsey Numbers Using Circulant Graphs},\n  year          = {2026},\n  eprint        = {2608.18769},\n  archivePrefix = {arXiv},\n  url           = {https://arxiv.org/abs/2608.18769}\n}"
+    }
+  ]
+}

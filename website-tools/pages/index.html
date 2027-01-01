@@ -1,0 +1,55 @@
+title: Ramsey — Exploring Ramsey numbers
+description: A research project on Ramsey numbers: combinatorial optimisation, structured graph constructions, interactive colourings and independently verifiable computation.
+section: home
+crumb: Home
+summary: The project in one page.
+legacy: yes
+---
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tiny-dot"></span> Combinatorics · Symmetry · Optimisation</p>
+        <h1 id="hero-title">Exploring<br>Ramsey <em>numbers.</em></h1>
+        <p class="hero-statement">We study Ramsey numbers through combinatorial optimisation, structured graph constructions and independently verifiable computational methods.</p>
+        <p class="hero-lead"><strong>What is a Ramsey number?</strong> R(m,n) is the smallest number of vertices such that <em>every</em> red–blue colouring of the edges of a complete graph contains a blue clique on m vertices or a red clique on n vertices. A clique is a set of vertices in which every pair is joined.</p>
+        <div class="hero-actions"><a class="button primary" href="circulant-colourings.html">Explore a colouring</a><a class="text-link" href="classical-numbers.html">Browse numbers and bounds <span aria-hidden="true">→</span></a><a class="text-link" href="research.html">Discover our research <span aria-hidden="true">→</span></a></div>
+        <p class="hero-authors">{{authors}}</p>
+      </div>
+      <figure class="hero-art">
+        <div class="hero-orbit">{{hero}}<div class="orbit-stamp"><strong>17</strong><span>vertices</span></div></div>
+        <figcaption><span>No blue clique on 4 vertices.<br>No red clique on 4 vertices.</span><span class="formula">R(4,4) &gt; 17</span></figcaption>
+        <p class="construction-explanation">This colouring shows that 17 vertices do not force a clique on four vertices in one colour, so R(4,4) ≥ 18. With 18 vertices such a clique is unavoidable: <strong>R(4,4) = 18</strong>, as proved by Greenwood and Gleason in 1955 (<a href="{{survey}}#page=7">survey, §2.1</a>). A graph gives a lower bound; the exact value also needs a proof for every colouring on 18 vertices.</p>
+      </figure>
+    </section>
+
+    <section class="entry-points wrap" aria-label="Main sections">
+      <article id="explore"><span id="colouring"></span><span id="circulant-builder"></span><p class="eyebrow">01 / Explore</p><h2><a href="explore.html">Work with the colourings</a></h2><p>Build circulant and distance colourings, change them, and see whether a forbidden clique appears.</p><ul><li><a href="circulant-colourings.html">Circulant colourings</a></li><li><a href="distance-colourings.html">Distance colourings</a></li><li><a href="gallery.html">Graph gallery</a></li></ul></article>
+      <article><p class="eyebrow">02 / Numbers &amp; Bounds</p><h2><a href="classical-numbers.html">Look up a value</a></h2><p>Classical and restricted Ramsey numbers, the known bounds, and the evidence behind each of them.</p><ul><li><a href="classical-numbers.html">Classical Ramsey numbers</a></li><li><a href="restricted-numbers.html">Circulant &amp; distance numbers</a></li><li><a href="lower-bounds.html">Best known lower bounds</a></li></ul></article>
+      <article><p class="eyebrow">03 / Research</p><h2><a href="research.html">Read the studies</a></h2><p>Our papers, computational results and algorithms, and the research that is still in progress.</p><ul><li><a href="results.html">Two-colour lower bounds</a></li><li><a href="certified-values.html">Certified Ramsey values</a></li><li><a href="multicolour.html">Multicolour Ramsey numbers</a></li></ul></article>
+    </section>
+
+    <section class="results-section" aria-labelledby="highlights-title"><div class="wrap section highlights">
+      <h2 id="highlights-title">Research highlights</h2>
+      <ol>
+        <li><p class="status-label">Original results, 2026</p><div><h3><a href="results.html">{{paper_bounds}} lower bounds on R(3,n)</a></h3><p>Circulant graphs with up to {{paper_largest}} vertices improved these bounds when our paper was submitted. Others have since improved {{improved}} of them.</p></div></li>
+        <li><p class="status-label">Original results, 2026</p><div><h3><a href="results.html#circulant-values">{{paper_new_Word}} new circulant Ramsey numbers</a></h3><p>The same paper determines R<sub>C</sub>(3,n) for n = 13, …, 20.</p></div></li>
+        <li><p class="status-label">Mostly known values, new proofs</p><div><h3><a href="certified-values.html">{{circulant_values}} circulant and {{distance_values}} distance numbers</a></h3><p>A survey in preparation collects and recomputes them. So far, {{both_certified}} of these {{both_total}} values have proofs verified by a separate program, and {{both_proof_by_hand_word}} have a proof by hand.</p></div></li>
+        <li><p class="status-label">Preliminary</p><div><h3><a href="multicolour.html">{{multicolour_Word}} colourings with three colours</a></h3><p>The same approach applied to R(3,3,k) and R(3,4,k). Better lower bounds are known for all of them.</p></div></li>
+      </ol>
+    </div></section>
+
+    <section class="section wrap comparison" aria-labelledby="comparison-title">
+      <div class="section-head"><h2 id="comparison-title">One more vertex,<br>on a line.</h2><p>Put the vertices on a circle or on a line, and give the same colour to all the pairs at the same distance. For (4,8) the line allows a larger colouring.</p></div>
+      <div class="comparison-pair">
+        <figure><div class="comparison-graph"><img class="figure-image" src="assets/gallery/R_4_8_51_blue.svg" width="600" height="600" loading="lazy" decoding="async" alt="Blue graph of the circulant colouring on {{vc48}} vertices, drawn on a circle"></div>
+          <figcaption><strong>Circulant colouring, {{vc48}} vertices</strong><span>It proves R<sub>C</sub>(4,8) ≥ {{rc48}}.</span></figcaption>{{strip_circulant}}<p class="strip-note">Distances 1 to 50 along the line. On a circle, d and 51−d are the same distance, so the row is symmetric.</p></figure>
+        <figure><div class="comparison-graph linear"><img class="figure-image" src="assets/gallery/R_4_8_52_distance_blue.svg" width="600" height="600" loading="lazy" decoding="async" alt="Blue graph of the distance colouring on {{vd48}} vertices, drawn with arcs above a line"></div>
+          <figcaption><strong>Distance colouring, {{vd48}} vertices</strong><span>It proves R<sub>D</sub>(4,8) ≥ {{rd48}}.</span></figcaption>{{strip_distance}}<p class="strip-note">Distances 1 to 51. Here d and 52−d may differ, and they do only for {{strip_odd}}: one is red, the other blue.</p></figure>
+      </div>
+      <p class="comparison-text">The two figures show the blue graphs; neither colouring has a blue clique on 4 vertices or a red clique on 8. They prove two lower bounds. The equalities <strong>R<sub>C</sub>(4,8) = {{rc48}}</strong> and <strong>R<sub>D</sub>(4,8) = {{rd48}}</strong> also need proofs that no larger colouring of the same family exists. Those proofs were found by computer and verified by a separate program. <a href="restricted-numbers.html#r-4-8">See the row of (4,8)</a> or <a href="certified-values.html">read how the values are certified</a>.</p>
+    </section>
+
+    <section class="section wrap closing" id="project" aria-labelledby="project-title">
+      <h2 id="project-title">Papers, data and software</h2>
+      <p>The <a href="resources.html#papers">papers</a>, the <a href="resources.html#certificates">graph certificates and tables</a>, and the <a href="resources.html#software">solver and the checker</a> are available for reading, checking and reuse. The programme involves several groups of <a href="resources.html#authors">authors</a>; each paper lists its own.</p>
+      <a class="button primary" href="resources.html">Open the resources</a>
+    </section>

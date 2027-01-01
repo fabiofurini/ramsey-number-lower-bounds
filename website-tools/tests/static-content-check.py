@@ -66,12 +66,21 @@ for row, source in zip(rows, expected):
     best, by = int(source['best_known_lower_bound']), source['best_known_source']
     assert best >= bound and (best == bound) == (by == 'this paper')
     assert f' {best} ' in f" {row['text']} " and by in row['text']
-assert len(pages['gallery.html'].images) == 22
+with (DOCS / 'certificates/circulant-distance/colourings.csv').open() as stream:
+    colourings = {(r['m'], r['n'], r['vertices'], r['class']): list(map(int, r['blue_distances'].split())) for r in csv.DictReader(stream)}
+assert len(pages['gallery.html'].images) == 24
 ns = {'svg': 'http://www.w3.org/2000/svg'}
 for path in pages['gallery.html'].images:
     m, n, order = map(int, re.search(r'R_(\d+)_(\d+)_(\d+)_', path).groups())
     colour = 'blue' if path.endswith('_blue.svg') else 'red'
     svg = ET.parse(DOCS / path).getroot()
+    if '_distance_' in path:        # from the table of colourings: distance d has order - d edges
+        blue_edges = sum(order - d for d in colourings[str(m), str(n), str(order), 'distance'])
+        expected_edges = blue_edges if colour == 'blue' else order * (order-1)//2 - blue_edges
+        assert svg.find('svg:path', ns).attrib['d'].count('M') == expected_edges, path
+        assert len(svg.findall('svg:g/svg:circle', ns)) == order, path
+        assert 'CC BY-NC-SA 4.0' in svg.find('svg:desc', ns).text
+        continue
     candidates = list((DOCS / 'certificates').glob(f'**/R_{m}_{n}_graphSize_{order}.clq'))
     assert len(candidates) == 1, candidates
     cert_order, red_edges = certificate_header(candidates[0])
@@ -80,4 +89,4 @@ for path in pages['gallery.html'].images:
     assert svg.find('svg:path', ns).attrib['d'].count('M') == expected_edges, path
     assert len(svg.findall('svg:g/svg:circle', ns)) == order, path
     assert 'CC BY-NC-SA 4.0' in svg.find('svg:desc', ns).text
-print('PASS 25 static result rows, 22 blue/red SVGs against DIMACS headers, licences, and all local page links.')
+print('PASS 25 static result rows, 24 blue/red SVGs against the certificates, licences, and all local page links.')

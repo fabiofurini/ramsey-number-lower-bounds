@@ -5,10 +5,10 @@ document.querySelector('iframe').addEventListener('load',event=>{
  const total=()=>Number($('blue-count').textContent.replaceAll(',',''))+Number($('red-count').textContent.replaceAll(',',''));
  try{
   check(d.documentElement.lang==='en'&&d.body.dataset.colouring==='linear','English linear-distance page');
-  check($('hero-graph').querySelectorAll('.vertex-dot').length===17,'17 hero vertices');
-  check($('hero-graph').querySelectorAll('path.graph-edge').length===136,'Every hero edge is a curved path');
-  check(new Set([...$('hero-graph').querySelectorAll('.vertex-dot')].map(v=>v.getAttribute('cy'))).size===1,'Every vertex lies on the same line');
-  check($('hero-graph').querySelector('.vertex-label').textContent==='0','Zero-indexed vertices');
+  check($('interactive-graph').querySelectorAll('.vertex-dot').length===17,'17 vertices');
+  check($('interactive-graph').querySelectorAll('path.graph-edge').length===136,'Every edge is a curved path');
+  check(new Set([...$('interactive-graph').querySelectorAll('.vertex-dot')].map(v=>v.getAttribute('cy'))).size===1,'Every vertex lies on the same line');
+  check($('interactive-graph').querySelector('.vertex-label').textContent==='0','Zero-indexed vertices');
   check(total()===0&&$('distance-controls').children.length===16,'Valid K17 example with 16 linear classes');
   const last=$('distance-controls').querySelector('[data-distance="16"]').className;
   $('distance-controls').querySelector('[data-distance="1"]').click();
@@ -26,6 +26,13 @@ document.querySelector('iframe').addEventListener('load',event=>{
    check($('distance-controls').children.length===e.order-1,`${e.order} vertices have t−1 controls`);
    check(e.order===6?total()>0:total()===0,`Exact preset check at order ${e.order}`);
   }
+  $('example-select').value='17';$('example-select').dispatchEvent(new w.Event('change'));
+  check($('transfer').getAttribute('href')==='circulant-colourings.html?t=17&m=4&n=4&blue=3,5,6,7#colouring','A symmetric colouring can continue on the circle');
+  $('distance-controls').querySelector('[data-distance="1"]').click();
+  check(!$('transfer').hasAttribute('href')&&$('transfer-note').textContent.includes('distance 1 is blue and 16 is red'),'A colouring that is not circulant is never transferred, and the page says why');
+  $('example-select').value='52';$('example-select').dispatchEvent(new w.Event('change'));
+  check(total()===0&&$('distance-controls').children.length===51,'The distance colouring for (4,8) on 52 vertices is valid');
+  check($('transfer-note').textContent.includes('distance 13 is red and 39 is blue'),'Its only asymmetric pair of distances is 13 and 39');
   $('builder-order').value='6';$('builder-order').dispatchEvent(new w.Event('input'));
   check($('builder-distances').children.length===5,'Builder uses every linear distance');
   check($('builder-graph').querySelectorAll('.graph-edge').length===4,'Builder counts t−d edges per selected distance');

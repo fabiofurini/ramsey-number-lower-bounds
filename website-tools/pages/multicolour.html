@@ -1,0 +1,44 @@
+title: Three-colour circulant colourings — Ramsey
+description: {{multicolour_Word}} circulant colourings with three colours for R(3,3,k) and R(3,4,k), with certificates, an independent verifier and the best known bounds.
+section: research
+crumb: Multicolour Ramsey numbers
+summary: The same approach with three colours. Preliminary.
+heading: Three colours
+lead: R(3,m,k) is the smallest number of vertices such that every colouring of the edges of a complete graph in blue, ochre and red contains a blue triangle, an ochre clique on m vertices or a red clique on k vertices.
+scripts: multicolour-data.js multicolour.js
+---
+    <section class="wrap section" aria-labelledby="status-title">
+      <p class="status-label">Preliminary</p>
+      <h2 id="status-title">What we did</h2>
+      <p class="section-lead">A colouring on t vertices that avoids all three cliques proves R(3,m,k) ≥ t+1. We found the {{multicolour_word}} colourings below by extending the <a href="method.html">method of the paper</a> to three colours. They are not records: higher lower bounds are already known for all {{multicolour_word}} numbers, and the table lists them.</p>
+    </section>
+    <section class="results-section" id="results" aria-labelledby="results-title"><div class="wrap section">
+      <h2 id="results-title">One colour for every distance</h2>
+      <p class="section-lead">The vertices lie on a circle, and all pairs at the same circular distance receive the same colour. The list of coloured distances describes the whole graph.</p>
+      <div class="result-feature" id="result-explorer" hidden>
+        <div class="result-story"><label class="field-label" for="result-select">Explore a colouring</label><select id="result-select"></select><p class="result-formula" id="result-formula"></p><p id="result-explanation"></p><div class="result-metrics"><div><strong id="result-order"></strong><span>vertices</span></div><div><strong id="result-edges"></strong><span>edges in total</span></div><div><strong id="result-distances"></strong><span>distance classes</span></div></div><a id="certificate-link" class="button primary" download>Download certificate <span aria-hidden="true">↓</span></a><p class="small muted">Text format · The file lists the distances of each colour.</p></div>
+        <div class="distance-panel"><div class="panel-top"><p class="field-label">The colouring’s fingerprint</p><span id="distance-total" class="mono"></span></div><div id="result-grid" class="result-grid" aria-label="Distance class colours of the certificate"></div><p id="distance-info" class="distance-info" aria-live="polite">Each cell is a circular distance. Select one to inspect its role.</p><div class="grid-legend"><span><i class="swatch blue"></i> <span>Blue (<span id="blue-count"></span>): avoids K<sub>3</sub></span></span><span><i class="swatch ochre"></i> <span>Ochre (<span id="ochre-count"></span>): avoids K<sub id="ochre-target">3</sub></span></span><span><i class="swatch red"></i> <span>Red (<span id="red-count"></span>): avoids K<sub id="red-target">15</sub></span></span></div></div>
+      </div>
+      <noscript><p class="page-context">All {{multicolour_word}} results and their certificate downloads are available below. Enable JavaScript to inspect distance colours interactively.</p></noscript>
+      <div class="table-header" id="new-bounds"><h3>{{multicolour_Word}} circulant colourings</h3><a href="certificates/multicolour/bounds.csv" download class="text-link">Download as CSV <span aria-hidden="true">↓</span></a></div>
+      <div class="table-scroll"><table class="paper-results-table multicolour-table"><caption class="sr-only">Lower bounds for R(3,3,k) and R(3,4,15) from circulant colourings, compared with the best known lower bounds</caption><thead><tr><th scope="col">Ramsey number</th><th scope="col">Our lower bound</th><th scope="col">Found on</th><th scope="col">Best known lower bound</th><th scope="col">Vertices</th><th scope="col"><span class="sr-only">Certificate</span></th></tr></thead><tbody>
+{{multicolour_rows}}
+      </tbody></table></div>
+      <p class="source-note">Best known values as of 26 December 2026. They follow from <a href="https://www.ramseygraphs.org/pdf/1/beisel-2026-multicolor-lower-bounds.pdf">Beisel’s Theorem 1</a>, which gives R(3,m,k) ≥ 6(R(m,k−3)−1)+1 for k ≥ 7, and from the two-colour bounds listed in the <a href="https://www.ramseygraphs.org/numbers">Ramsey Graph Repository</a>. Most of these sources are not peer reviewed. If you know of a better bound, please <a href="{{repository}}/issues">tell us</a>.</p>
+    </div></section>
+    <section class="section wrap" aria-labelledby="example-title">
+      <h2 id="example-title">Three graphs that share the edges</h2>
+      <p class="section-lead">With 14 vertices there are seven distances. The three graphs below use each distance once and none contains a triangle, so R(3,3,3) ≥ 15. The exact value is 17, and it needs a colouring that is not circulant.</p>
+      <div class="colour-panels">
+{{multicolour_example}}
+      </div>
+    </section>
+    <section class="section wrap" aria-labelledby="check-title">
+      <h2 id="check-title">Search and verification</h2>
+      <div class="note-columns"><p>We assign a colour to each distance with an integer programming model and forbid cliques as they appear during a branch-and-cut search. Requiring the colouring to be unchanged when all distances are multiplied by a fixed number makes the search much smaller.</p><p>Each certificate was accepted by a verifier that shares no code with the search. It checks that every edge has exactly one colour, looks for triangles over all triples, and excludes the larger cliques with an exact search.</p></div>
+      <p class="section-lead">You can <a href="certificates/multicolour/verify.cpp" download>download the verifier</a> and run it on any certificate:</p>
+      <pre><code>g++ -O3 -march=native -std=c++17 -o verify verify.cpp
+./verify R_3_3_15_t286.txt</code></pre>
+      <p class="section-lead"><a href="data/three-colour-constructions.zip" download>Download all the constructions with the verifier, zip ↓</a></p>
+    </section>
+    {{related results.html method.html resources.html}}

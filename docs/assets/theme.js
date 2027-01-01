@@ -2,6 +2,7 @@
 // Light or dark page. Loaded in the head without defer, so a saved choice applies before the first paint.
 (() => {
   const root=document.documentElement,key='ramsey-theme';
+  root.classList.add('js');
   let theme='light';
   try{if(localStorage.getItem(key)==='dark')theme='dark';}catch{}
   function apply(){

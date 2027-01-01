@@ -1,0 +1,26 @@
+title: Circulant colourings — Ramsey
+description: Build a circulant graph, turn it into a red–blue colouring and check exactly whether it avoids two forbidden cliques.
+section: explore
+crumb: Circulant colourings
+summary: Build and edit colourings on a circle.
+heading: Circulant colourings
+lead: Put the vertices on a circle and join the pairs at the distances you choose. A few choices determine every edge.
+scripts: data.js graph.js app.js
+body: class="lab-page" data-colouring="circular"
+var_switch: <a href="circulant-colourings.html" aria-current="page">Circulant colourings</a><a href="distance-colourings.html">Distance colourings</a>
+var_build_text: The distance of two vertices is the shorter number of steps around the circle. On t vertices there are <strong>⌊t/2⌋ distances</strong>, and each one adds its whole class of edges.
+var_scroll_class: 
+var_edge_hint: You can also click an edge in the graph. Solid red and dashed blue distinguish the two classes.
+var_other_page: distance-colourings.html
+var_transfer_label: Continue on the line
+var_transfer_note: Every circulant colouring is a distance colouring. The transfer keeps every edge, and distances d and t−d can then be changed separately.
+var_graph_open: 
+var_graph_close: 
+var_proof_note: The 17-vertex construction is a classical example for R(4,4), rather than a new result of this project. The examples on 5 and 6 vertices illustrate R(3,3) = 6. Edits on this page explore circulant colourings only, so failing to find one does not exclude other colourings.
+---
+{{include lab}}
+    <section class="section wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Why circulant graphs?</h2>
+      <div class="note-columns"><p>There are t(t−1)/2 edges to colour, and far too many ways to do it. In a circulant colouring only ⌊t/2⌋ choices remain, because rotating the vertices preserves the colours. Every valid colouring in this small family still proves a lower bound on the ordinary Ramsey number.</p><p>The restriction has a price. A failed search in the family does not rule out other colourings, and the best circulant colouring can be smaller than the best one overall: R(3,7) = 23, but the largest circulant colouring for (3,7) has only 21 vertices. <a href="restricted-numbers.html">Compare the numbers.</a></p></div>
+    </section>
+    {{related distance-colourings.html gallery.html method.html}}

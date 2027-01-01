@@ -1,0 +1,33 @@
+title: Graph gallery — Ramsey
+description: {{gallery_shown}} Ramsey constructions on 5 to 52 vertices with their blue and red graphs side by side, lower bounds and certificates.
+section: explore
+crumb: Graph gallery
+summary: Constructions with their blue and red graphs.
+heading: Graph gallery
+lead: Each construction is shown in two views: the blue graph on the left, the red graph on the right. Together they colour every edge of the complete graph.
+scripts: gallery.js
+---
+    <section class="section wrap" aria-label="Constructions">
+      <nav class="gallery-index" aria-labelledby="gallery-index-title"><h2 id="gallery-index-title">By Ramsey parameters</h2><ul>{{gallery_index}}</ul></nav>
+      <form class="filters" id="gallery-filters" hidden>
+        <label>First parameter <select id="gallery-m"><option value="">any</option></select></label>
+        <label>Vertices <select id="gallery-order"><option value="">any</option><option value="5-17">5 to 17</option><option value="21-35">21 to 35</option><option value="38-52">38 to 52</option></select></label>
+        <label>Family <select id="gallery-family"><option value="">any</option><option value="circulant">circulant</option><option value="distance">distance, not circulant</option></select></label>
+        <output id="gallery-count" aria-live="polite"></output>
+      </form>
+      <div id="graph-gallery" class="graph-gallery" aria-label="Constructions of increasing order">
+{{gallery_cards}}
+      </div>
+      <noscript><p class="gallery-note">Each drawing opens its SVG image, and the graph certificates can be downloaded directly. The interactive viewer requires JavaScript.</p></noscript>
+      <p class="gallery-note">The numbers 5 to 52 count vertices; they are not Ramsey numbers. Each card states its own target R(m,n) and the lower bound it establishes. The colourings on 5, 8, 13, 16 and 17 vertices are classical examples. Most of the others are in the certificate collection of <a href="results.html">our paper</a>, whose improved bounds on R(3,n) use larger graphs.</p>
+    </section>
+    <section class="section wrap notes" aria-labelledby="reading-title">
+      <h2 id="reading-title">How to read the graphs</h2>
+      <div class="gallery-reading">
+        <article><h3>Blue graph</h3><p>A label R(m,n) means that the blue graph avoids K<sub>m</sub>: no set of m vertices has every pair joined by a blue edge.</p></article>
+        <article><h3>Red complement</h3><p>The missing edges form the red graph, which avoids K<sub>n</sub>. Equivalently, the blue graph has no independent set of n vertices: a set with no blue edge between any pair.</p></article>
+        <article><h3>Lower bound</h3><p>Both conditions hold on t vertices, so the colouring proves R(m,n) ≥ t+1. The drawing illustrates the construction; the source certificate supports independent verification.</p></article>
+      </div>
+      <p class="page-context"><strong>The 17-vertex example.</strong> For R(4,4), the blue graph has no clique of four vertices and no independent set of four vertices. The latter condition excludes a red K<sub>4</sub>. This gives a counterexample on 17 vertices and proves R(4,4) ≥ 18.</p>
+    </section>
+    {{related circulant-colourings.html restricted-numbers.html results.html}}

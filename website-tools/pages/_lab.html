@@ -1,0 +1,37 @@
+    <div class="wrap"><nav class="mode-switch" aria-label="Laboratory">{{switch}}</nav></div>
+    <section class="wrap lab" id="explore" aria-labelledby="build-title">
+      <div class="lab-heading"><h2 id="build-title">Build a graph</h2><p>{{build_text}}</p></div>
+      <div class="circulant-builder" id="circulant-builder">
+        <div class="builder-controls"><label for="builder-order" class="field-label">Number of vertices: <output id="builder-order-value" for="builder-order">17</output></label><input id="builder-order" type="range" min="5" max="56" value="17" step="1"><span class="field-label">Include these distances</span><div id="builder-distances" class="builder-distances" role="group" aria-label="Distances that belong to the graph"></div><p id="builder-summary" class="small muted" aria-live="polite"></p><button id="builder-use" class="button primary" type="button">Try as an R(4,4) colouring ↓</button><p class="demo-note">This graph becomes the blue colour class. Its missing edges become red in the next step.</p></div>
+        <figure class="builder-visual{{scroll_class}}"><svg id="builder-graph" viewBox="0 0 560 560" role="img" aria-label="Graph built from the selected distances"></svg><figcaption id="builder-caption"></figcaption></figure>
+      </div>
+
+      <div class="lab-heading" id="colouring"><h2>Turn it into a colouring</h2><p>The selected edges are blue and every missing edge is red. Without a blue clique on m vertices and a red clique on n vertices, a colouring on t vertices proves <strong>R(m,n) ≥ t+1</strong>. Change a distance and see whether the colouring survives.</p></div>
+      <div id="example-shortcuts" class="example-shortcuts" role="group" aria-label="Choose an example by its number of vertices"></div>
+      <p id="circulant-summary" class="circulant-summary" aria-live="polite"></p>
+      <div class="explorer">
+        <div class="explorer-sidebar">
+          <label class="field-label" for="example-select">The construction</label>
+          <select id="example-select"></select>
+          <p id="example-description" class="small muted"></p>
+          <div class="control-heading"><span class="field-label">Distance colours</span><span class="small muted">click to switch</span></div>
+          <div id="distance-controls" class="distance-controls" role="group" aria-label="Change distance colours"></div>
+          <p class="small muted">{{edge_hint}}</p>
+          <div class="clique-counters"><div class="blue"><span id="blue-count">0</span><span id="blue-count-label">blue K<sub>4</sub> cliques</span></div><div class="red"><span id="red-count">0</span><span id="red-count-label">red K<sub>4</sub> cliques</span></div></div>
+          <div id="explorer-status" class="explorer-status" role="status" aria-live="polite"></div>
+          <div class="explorer-actions"><button id="reset-example" class="button secondary" type="button">Reset</button><button id="show-clique" class="button quiet" type="button" disabled>Show a clique</button></div>
+          <div class="transfer"><a id="transfer" class="text-link" href="{{other_page}}">{{transfer_label}} <span aria-hidden="true">→</span></a><p id="transfer-note" class="demo-note">{{transfer_note}}</p></div>
+        </div>
+        <div class="explorer-visual"><div class="graph-caption"><span id="graph-description" class="mono"></span><span class="live-tag"><span></span> Exact check in your browser</span></div><div class="graph-toolbar"><label for="edge-display">Show edges</label><select id="edge-display"><option value="both">Both colours</option><option value="blue">Blue only</option><option value="red">Red only</option></select><span>Both colours are checked.</span></div>{{graph_open}}<svg id="interactive-graph" viewBox="0 0 560 560" aria-label="Editable colouring"></svg>{{graph_close}}<div class="graph-bottom"><span id="graph-summary"></span><span><i class="legend-line red"></i> Red <i class="legend-line blue"></i> Blue</span></div></div>
+      </div>
+      <noscript><p class="noscript-note">The laboratory needs JavaScript. Without it, you can see the constructions in the <a href="gallery.html">graph gallery</a> and download them from the <a href="restricted-numbers.html">table of circulant and distance numbers</a>.</p></noscript>
+
+      <details class="math-note" id="prediction-exercise"><summary>Try a prediction exercise</summary><div>
+        <p>Start with a valid construction, such as the 5-vertex R(3,3) example or the 17-vertex R(4,4) example.</p>
+        <p><strong>1. Predict.</strong> Choose a distance before changing it. Which colour could gain a forbidden clique? Will one appear, and which vertices might form it?</p>
+        <p><strong>2. Change.</strong> Switch that distance’s colour, then compare the blue and red clique counts with your prediction.</p>
+        <p><strong>3. Inspect.</strong> If a forbidden clique appears, select <strong>Show a clique</strong> and examine its vertices and edges. Otherwise, explain why the colouring still avoids both forbidden sizes. Use <strong>Reset</strong> to try another prediction.</p>
+        <p><strong>Hint:</strong> Only the colour gaining edges can acquire new cliques; the other colour loses edges. The question is whether those new edges actually complete a forbidden clique.</p>
+      </div></details>
+      <details class="math-note"><summary>What does a valid colouring prove?</summary><div><p>A colouring on <i>t</i> vertices with no blue clique of order <i>m</i> and no red clique of order <i>n</i> proves <strong>R(m,n) ≥ t+1</strong>. Establishing the exact value also requires a matching upper bound.</p><p>{{proof_note}}</p></div></details>
+    </section>

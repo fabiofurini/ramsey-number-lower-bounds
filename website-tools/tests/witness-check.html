@@ -3,20 +3,24 @@ function loadPage(query){return new Promise(resolve=>{const frame=document.creat
 (async()=>{
  const lines=[],check=(ok,label)=>{if(!ok)throw Error(label);lines.push('PASS '+label);};
  try{
-  const frames=await Promise.all(['m=3&n=13','m=3&n=20','m=4&n=5&colour=red','m=3&n=6','m=99&n=99'].map(loadPage));
+  const frames=await Promise.all(['m=3&n=13','m=3&n=20','m=4&n=5&colour=red','m=3&n=6','m=99&n=99','m=4&n=8&family=distance','m=4&n=11&family=distance','m=6&n=6'].map(loadPage));
   for(const [index,frame] of frames.entries()){
    const w=frame.contentWindow,d=frame.contentDocument,$=id=>d.getElementById(id);
    if(index===4){check($('witness-content').hidden&&!$('witness-error').hidden,'Unknown witness has a useful error page');continue;}
-   const params=new URLSearchParams(new URL(w.location.href).search),row=w.RAMSEY_WITNESSES.find(r=>String(r.m)===params.get('m')&&String(r.n)===params.get('n'));
+   const params=new URLSearchParams(new URL(w.location.href).search),linear=params.get('family')==='distance',row=w.RAMSEY_WITNESSES.find(r=>String(r.m)===params.get('m')&&String(r.n)===params.get('n')&&(r.family==='distance')===linear);
    const certificate=await (await w.fetch('certificates/'+row.certificate)).text();
-   const red=Number(certificate.match(/^p\s+edge\s+\d+\s+(\d+)/m)[1]),total=row.order*(row.order-1)/2;
+   // A graph file gives the number of red edges; the table of colourings gives the blue distances.
+   const line=certificate.split(/\r?\n/).map(l=>l.split(',')).find(c=>c[0]===String(row.m)&&c[1]===String(row.n)&&c.includes(row.family));
+   const blueEdges=line&&line.at(-1).split(' ').map(Number).reduce((s,x)=>s+(linear?row.order-x:x===row.order/2?x:row.order),0);
+   const total=row.order*(row.order-1)/2,red=row.certificate.endsWith('.clq')?Number(certificate.match(/^p\s+edge\s+\d+\s+(\d+)/m)[1]):total-blueEdges;
    check($('witness-graph').querySelectorAll('.vertex-dot').length===row.order,'Correct vertex count: '+row.order);
    for(const [colour,count] of [['blue',total-red],['red',red],['both',total]]){
     $('witness-edges').value=colour;$('witness-edges').dispatchEvent(new w.Event('change'));
     check($('witness-graph').querySelectorAll('.graph-edge').length===count,`${row.order} vertices: ${colour} edge count matches DIMACS certificate`);
    }
    $('witness-distances').firstElementChild.click();
-   check($('witness-graph').querySelectorAll('.selected-distance').length===row.order,'Distance highlighting: '+row.order+' edges');
+   check($('witness-graph').querySelectorAll('.selected-distance').length===(linear?row.order-1:row.order),'Distance highlighting: every edge of distance 1');
+   check($('witness-row').getAttribute('href')===`restricted-numbers.html#r-${row.m}-${row.n}`&&$('witness-family').textContent.toLowerCase().startsWith(row.family),'Family and table row');
    $('witness-zoom-in').click();check($('witness-graph').style.width==='150%','Zoom enlarges drawing');
    $('witness-reset-view').click();check($('witness-edges').value==='blue'&&$('witness-graph').style.width==='100%','Reset restores full blue graph');
    check($('witness-red-graph').querySelectorAll('.vertex-dot').length===row.order&&$('witness-red-graph').querySelectorAll('.graph-edge').length===red,'Red complement is visible below the main drawing');

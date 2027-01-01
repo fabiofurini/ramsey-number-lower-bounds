@@ -1,0 +1,26 @@
+n,best_known_lower_bound,source,url,family,record_type,result_date,checked_by_us,last_checked
+24,151,this paper,,circulant,preprint,2026-08-19,yes,2026-12-31
+25,160,this paper,,circulant,preprint,2026-08-19,yes,2026-12-31
+26,166,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K26_n165.md,Cayley graph on a general group,repository record,2026-12-01,yes,2027-01-01
+28,181,this paper,,circulant,preprint,2026-08-19,yes,2026-12-31
+29,194,this paper,,circulant,preprint,2026-08-19,yes,2026-12-31
+30,201,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K30_n200.md,Cayley graph on a general group,repository record,2026-12-01,yes,2027-01-01
+31,213,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K31_n212.md,bicirculant,repository record,2026-12-28,yes,2027-01-01
+32,221,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K32_n220.md,Cayley graph on a general group,repository record,2026-12-01,yes,2027-01-01
+33,241,S. Suresh Kannan,https://zenodo.org/records/24482782,circulant,Zenodo record,2026-11-23,no,2027-01-01
+34,245,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K34_n244.md,Cayley graph on a general group,repository record,2026-12-16,no,2027-01-01
+35,254,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K35_n253.md,Cayley graph on a general group,repository record,2026-12-16,no,2027-01-01
+36,267,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K36_n266.md,Cayley graph on a general group,repository record,2026-12-16,no,2027-01-01
+37,281,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K37_n280.md,Cayley graph on a general group,repository record,2026-12-20,no,2027-01-01
+38,289,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K38_n288.md,Cayley graph on a general group,repository record,2026-12-17,no,2027-01-01
+39,302,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K39_n301.md,Cayley graph on a general group,repository record,2026-12-17,no,2027-01-01
+40,313,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K40_n312.md,Cayley graph on a general group,repository record,2026-12-16,no,2027-01-01
+41,325,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K41_n324.md,Cayley graph on a general group,repository record,2026-12-16,no,2027-01-01
+42,341,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K42_n340.md,Cayley graph on a general group,repository record,2026-12-20,no,2027-01-01
+43,349,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K43_n348.md,Cayley graph on a general group,repository record,2026-12-17,no,2027-01-01
+44,365,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K44_n364.md,Cayley graph on a general group,repository record,2026-12-17,no,2027-01-01
+45,373,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K45_n372.md,Cayley graph on a general group,repository record,2026-12-17,no,2027-01-01
+46,391,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K46_n390.md,Cayley graph on a general group,repository record,2026-12-17,no,2027-01-01
+47,401,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K47_n400.md,Cayley graph on a general group,repository record,2026-12-17,no,2027-01-01
+48,409,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K48_n408.md,Cayley graph on a general group,repository record,2026-12-17,no,2027-01-01
+49,433,J. A. Liu,https://github.com/jamesal1/ramsey_records/blob/main/records/K3_K49_n432.md,Cayley graph on a general group,repository record,2026-12-17,no,2027-01-01

@@ -1,0 +1,47 @@
+title: Resources — Ramsey
+description: Papers with BibTeX, graph certificates and tables to download, the solver and the checker with their requirements, and the authors.
+section: resources
+crumb: Resources
+summary: Papers, certificates, software and authors.
+heading: Resources
+lead: What you need to read, check and reuse this work.
+---
+    <section class="section wrap" id="papers" aria-labelledby="papers-title">
+      <h2 id="papers-title">Papers and publications</h2>
+      {{papers}}
+      <article class="paper" id="paper-survey"><p class="status-label">Work in preparation</p><h3>A survey on circulant and distance Ramsey numbers</h3><p>There is no public manuscript yet. The <a href="certified-values.html">research page</a> describes its content and its present state, and the <a href="restricted-numbers.html">table of values</a> is already available.</p></article>
+      <p class="source-note">If you use the software or the certificates of the first paper, please cite it and name the repository commit that you used.</p>
+    </section>
+    <section class="section wrap" id="certificates" aria-labelledby="certificates-title">
+      <h2 id="certificates-title">Certificates and datasets</h2>
+      <p class="section-lead">Every file here is a construction, a table or a program. The proofs that no larger circulant or distance colouring exists are not public yet; they will be released with the survey.</p>
+      <h3 id="two-colour-certificates">Two-colour lower bounds</h3>
+      {{downloads_two_colour}}
+      <h3 id="restricted-certificates">Circulant and distance numbers</h3>
+      {{downloads_restricted}}
+      <h3 id="multicolour-certificates">Three colours</h3>
+      {{downloads_multicolour}}
+      <h3 id="programs">Verification programs</h3>
+      {{downloads_programs}}
+      <p class="source-note">Certificates and the data derived from them: <a href="certificates/LICENSE.txt">CC BY-NC-SA 4.0</a>. Single graph files can be downloaded from the tables of the <a href="results.html#paper-results">paper</a> and of the <a href="restricted-numbers.html#values">circulant and distance numbers</a>.</p>
+    </section>
+    <section class="section wrap" id="software" aria-labelledby="software-title">
+      <h2 id="software-title">Software and reproducibility</h2>
+      <p class="section-lead">The programs are in the <a href="{{repository}}">project repository ↗</a>, with their instructions. The documents linked here are the authoritative ones.</p>
+      <dl class="software-list">
+        <div><dt>Solver</dt><dd><p>The branch-and-cut package of the paper. It requires a 64-bit Linux system, <code>g++</code> and a local installation of IBM ILOG CPLEX Studio 20.1, which is proprietary and not distributed with the repository. The package is a precompiled object that you link with CPLEX; it incorporates COPT clique routines.</p><p class="study-links"><a href="{{repository}}/blob/main/code/INSTALL.md">Install ↗</a><a href="{{repository}}/blob/main/code/RUN.md">Run ↗</a><a href="{{repository}}/blob/main/code/OUTPUT.md">Read the output ↗</a><a href="{{repository}}/tree/main/code/source">Source code, for inspection ↗</a></p></dd></div>
+        <div><dt>Independent checker</dt><dd><p>Decides whether a graph file is a valid colouring. It requires neither the solver nor CPLEX nor COPT, and it is available for Linux and macOS. It checks the two cliques; it does not check that a graph is circulant.</p><p class="study-links"><a href="{{repository}}/blob/main/checker/README.md">Instructions ↗</a></p></dd></div>
+        <div><dt>Circulant engine</dt><dd><p>An exhaustive search over the circular distances, written from scratch after the generator of Goedgebeur and Van Overberghe. It serves as a second way to check the circulant results.</p><p class="study-links"><a href="{{repository}}/blob/main/circulant-engine/README.md">Instructions ↗</a></p></dd></div>
+        <div><dt>Additions after the paper</dt><dd><p>A model for distance colourings, a tabu search and optional search settings. They are switched off by default, and the results of the paper do not use them.</p><p class="study-links"><a href="{{repository}}/blob/main/code/DISTANCE-MODEL.md">Distance model ↗</a><a href="{{repository}}/blob/main/code/TABU-SEARCH.md">Tabu search ↗</a><a href="{{repository}}/blob/main/code/NEW-OPTIONS.md">Options ↗</a></p></dd></div>
+        <div><dt>Checkers for the other studies</dt><dd><p><a href="certificates/circulant-distance/check_colourings.py" download>check_colourings.py</a> verifies the circulant and distance colourings and needs only Python 3. <a href="certificates/multicolour/verify.cpp" download>verify.cpp</a> verifies the three-colour ones and needs a C++17 compiler.</p></dd></div>
+        <div><dt>Versions</dt><dd><p>The large-scale experiments of the paper used CPLEX 22.1.0.0. The distributed package targets CPLEX Studio 20.1, and this is a requirement of the package, not the version behind the reported results. The certificates of the paper on this website were taken from commit <a href="{{repository}}/commit/{{snapshot}}">{{snapshot}} ↗</a>. The default parameters are <a href="{{repository}}/blob/main/code/DEFAULT-PARAMETERS.md">documented here ↗</a>.</p></dd></div>
+        <div><dt>Licences</dt><dd><p>Software: <a href="assets/SOFTWARE-LICENSE.txt">GPL-3.0-or-later</a>. Certificates, derived data and illustrations: <a href="certificates/LICENSE.txt">CC BY-NC-SA 4.0</a>. The exact scope, file by file, is in the <a href="{{repository}}/blob/main/NOTICE.md">notice ↗</a>.</p></dd></div>
+      </dl>
+    </section>
+    <section class="section wrap" id="authors" aria-labelledby="authors-title">
+      <h2 id="authors-title">Authors</h2>
+      <p class="section-lead">These are the authors of the <a href="results.html">paper on circulant graphs</a>.</p>
+      {{author_list}}
+      <p class="section-lead">Each study has its own authors. The survey on circulant and distance numbers and the work with three colours are in progress, and their authors will be named when a manuscript is available. The certificate for the distance colourings with (m,n) = (6,6) is due to Artus Krohn-Grimberghe.</p>
+      <p class="section-lead">To report an error or to suggest a better bound, please <a href="{{repository}}/issues">open an issue ↗</a>.</p>
+    </section>
