@@ -1,9 +1,11 @@
-"""Import the paper's published certificates without changing the source repository."""
-import csv
-import io
+"""Import the paper's published certificates into docs/assets/data.js and docs/certificates.
+
+This is the historical record of the paper: it does not change when newer bounds appear. The importer checks the format, the
+circulant symmetry and the absence of blue triangles of the 25 large certificates, and the 17-vertex example completely. The
+absence of large red cliques is a result of the paper and is not proved again here. Called by build_site.py.
+"""
 import json
 import re
-import shutil
 from itertools import combinations
 from pathlib import Path
 
@@ -12,7 +14,9 @@ REPO = ROOT
 DIST = ROOT / "docs"
 
 
-def main():
+def build():
+    """The files of the historical record: {path: text}."""
+    output = {}
     page = (REPO / "lower-bounds/ramsey-number-lower-bounds.md").read_text()
     rows = []
     for n, order, filename in re.findall(r"\| R\(3,(\d+)\) \| (\d+) \| \[([^\]]+\.clq)\]", page):
@@ -42,7 +46,7 @@ def main():
         for a in range(order):
             for b in blue[a]:
                 assert not (blue[a] & blue[b]), filename
-        shutil.copy2(source, DIST / "certificates" / filename)
+        output[DIST / "certificates" / filename] = source.read_bytes().decode()
         rows.append(dict(n=n, order=order, bound=order + 1, redEdges=len(edges),
                          distances=distances, certificate=filename))
     assert len(rows) == 25
@@ -66,7 +70,7 @@ def main():
         distances=[int((0,d) in edges) for d in range(1,order//2+1)]
         for a,b in combinations(range(order),2):
             assert int((a,b) in edges)==distances[min(b-a,order-b+a)-1]
-        shutil.copy2(source,DIST/'certificates'/filename)
+        output[DIST/'certificates'/filename]=source.read_bytes().decode()
         gallery.append(dict(m=m,n=n,order=order,distances=distances,source=f"certificates/{filename}"))
     examples = [
         dict(order=5,m=3,n=3,redDistances=[1],description="Two complementary cycles on 5 vertices, with no monochromatic triangle. A construction for R(3,3) ≥ 6."),
@@ -85,7 +89,7 @@ def main():
         red=[d for d in range(1,order//2+1) if (0,d) in edges]
         for a,b in combinations(range(order),2):
             assert ((a,b) in edges)==(min(b-a,order-b+a) in red)
-        shutil.copy2(source,DIST/'certificates'/filename)
+        output[DIST/'certificates'/filename]=source.read_bytes().decode()
         examples.append(dict(order=order,m=m,n=n,redDistances=red,certificate=filename,
                              description=f"A construction from the project’s certificates: {order} vertices, no blue K{m} and no red K{n}. Both forbidden sizes are checked after each edit."))
     for example in examples:
@@ -102,22 +106,7 @@ def main():
                     "https://github.com/fabiofurini/ramsey-number-lower-bounds")
                for e in examples if e['order']!=6]
     data = dict(sourceCommit="38e59da36155bdcbbaec6252586603cc8ef602b4", results=rows, small=small, gallery=gallery, examples=examples)
-    (DIST / "assets/data.js").write_text("window.RAMSEY_DATA = " + json.dumps(data, ensure_ascii=False) + ";\n")
-    out = io.StringIO()
-    writer = csv.writer(out)
-    writer.writerow(["m", "n", "vertices", "lower_bound", "certificate", "best_known_lower_bound", "best_known_source"])
-    from build_static_content import read_best_known
-    best = read_best_known()
-    writer.writerows([3, x["n"], x["order"], x["bound"], x["certificate"], best[x["n"]]["best_known_lower_bound"], best[x["n"]]["source"]] for x in rows)
-    (DIST / "certificates/results.csv").write_text(out.getvalue())
-    shutil.copy2(REPO / "lower-bounds/LICENSE", DIST / "certificates/LICENSE.txt")
-    shutil.copy2(REPO / "LICENSE", DIST / "assets/SOFTWARE-LICENSE.txt")
-    from build_static_content import build_static_content
-    build_static_content()
-    print(f"Imported {len(rows)} circulant certificates; checked format, symmetry and blue triangle-freeness.")
-    print("Checked the 17-vertex illustration contains no monochromatic K4.")
-    print("The red K_n exclusions in the large certificates are results of the paper, not re-proved by this importer.")
-
-
-if __name__ == "__main__":
-    main()
+    output[DIST / "assets/data.js"] = "window.RAMSEY_DATA = " + json.dumps(data, ensure_ascii=False) + ";\n"
+    output[DIST / "certificates/LICENSE.txt"] = (REPO / "lower-bounds/LICENSE").read_bytes().decode()
+    output[DIST / "assets/SOFTWARE-LICENSE.txt"] = (REPO / "LICENSE").read_bytes().decode()
+    return output

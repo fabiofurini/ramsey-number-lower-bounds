@@ -1,19 +1,16 @@
-"""Build the data, result rows and example figure of multicolour.html from its certificates.
+"""Build the data, result rows and example figure of multicolour.html from its certificates. Called by build_site.py.
 
 Input: docs/certificates/multicolour/bounds.csv and the certificates that it names.
---check verifies that the tracked output is current. Every certificate is checked to be a
+Every certificate is checked to be a
 partition of the distances 1..floor(t/2) whose classes with target 3 contain no triangle. The larger
 cliques, of order m and k for R(3,m,k), are excluded by verify.cpp in the same folder, not by this script.
 """
-import argparse
 import csv
 from datetime import date
 from html import escape
 import json
 import math
 from pathlib import Path
-
-from build_static_content import replace_block
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
@@ -61,7 +58,7 @@ def example_panels():
     return '\n'.join(panels)
 
 
-def build(check=False):
+def build():
     with (FOLDER / 'bounds.csv').open() as stream:
         bounds = list(csv.DictReader(stream))
     data, rows = [], []
@@ -83,20 +80,5 @@ def build(check=False):
                     f'<td data-label="Vertices">{order}</td>'
                     f'<td data-label="Download"><a href="certificates/multicolour/{name}" download="{name}" '
                     f'aria-label="Download the certificate for R(3,{m},{k})">Certificate ↓</a></td></tr>')
-    page = DOCS / 'multicolour.html'
-    text = replace_block(page.read_text(), 'MULTICOLOUR ROWS', '\n'.join(rows))
-    text = replace_block(text, 'EXAMPLE PANELS', example_panels())
-    output = {page: text, DOCS / 'assets/multicolour-data.js':
-              'window.RAMSEY_MULTICOLOUR = ' + json.dumps(data, separators=(',', ':')) + ';\n'}
-    changed = [path for path, content in output.items() if not path.exists() or path.read_text() != content]
-    if check and changed:
-        raise SystemExit('Stale multicolour content: ' + ', '.join(str(p.relative_to(ROOT)) for p in changed))
-    for path in changed:
-        path.write_text(output[path])
-    print(f'{"Checked" if check else "Prepared"} {len(rows)} multicolour bounds; {len(changed)} files changed.')
-
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true')
-    build(check=parser.parse_args().check)
+    script = 'window.RAMSEY_MULTICOLOUR = ' + json.dumps(data, separators=(',', ':')) + ';\n'
+    return {DOCS / 'assets/multicolour-data.js': script}, '\n'.join(rows), example_panels()
