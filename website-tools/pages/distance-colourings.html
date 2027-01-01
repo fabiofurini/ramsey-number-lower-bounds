@@ -1,0 +1,27 @@
+title: Distance colourings — Ramsey
+description: Build a distance (Toeplitz) graph on a line, colour its t−1 distances independently and check exactly for forbidden cliques.
+section: explore
+crumb: Distance colourings
+summary: The same laboratory, with the vertices on a line.
+heading: Distance colourings
+lead: Put the vertices on a line, at positions 0, 1, …, t−1. The colour of an edge depends only on the difference |i−j|, with no way around.
+scripts: data.js witness-data.js graph.js app.js
+body: class="lab-page distance-page" data-colouring="linear"
+var_switch: <a href="circulant-colourings.html">Circulant colourings</a><a href="distance-colourings.html" aria-current="page">Distance colourings</a>
+var_build_text: Selecting a distance d joins all the pairs i, i+d. There are <strong>t−1 distances</strong>, and distance d has t−d edges: on 17 vertices, distance 1 has 16 edges and distance 16 has just one.
+var_scroll_class:  linear-scroll
+var_edge_hint: Click a distance or an arc to switch its whole class. Dashed blue arcs sit above the line; solid red arcs sit below. Vertices are numbered from 0.
+var_other_page: circulant-colourings.html
+var_transfer_label: Continue on the circle
+var_transfer_note: Possible only when d and t−d have the same colour for every d.
+var_graph_open: <div class="linear-scroll">
+var_graph_close: </div><p class="linear-hint">On a small screen, swipe across the drawing to see every vertex.</p>
+var_proof_note: The 17-vertex construction is a classical example for R(4,4), rather than a new result of this project. Apart from the last one, the examples are circulant colourings written as distance colourings; the last one, on 52 vertices, is not circulant. Editing distance d does not change t−d.
+---
+{{include lab}}
+    <section class="section wrap notes" id="project" aria-labelledby="distance-notes-title">
+      <h2 id="distance-notes-title">Line and circle</h2>
+      <div class="distance-note-grid"><article><h3>A Toeplitz graph</h3><p>The adjacency matrix of the blue graph is constant along each diagonal: it is a Toeplitz matrix, and the graph is called a Toeplitz graph. The edges (0,3), (1,4) and (2,5) all have distance 3 and change together. The height of an arc is only a visual aid.</p></article><article><h3>Why d and t−d can differ</h3><p>On a circle, going d steps one way is the same as going t−d steps the other way, so the two distances share a colour. On a line they are different classes, with t−d and d edges. Every circulant colouring is the special case in which they agree.</p></article><article><h3>A larger search space</h3><p>There are t−1 binary choices instead of ⌊t/2⌋. More freedom can give a larger colouring, as for <a href="restricted-numbers.html#r-4-8">(4,8)</a>, but it does not have to: the two numbers are equal for {{equal_pairs}} of the {{distance_values}} pairs that we have compared.</p></article></div>
+      <p class="page-context">Distance colourings are not covered in <a href="results.html">our paper</a>; they belong to <a href="certified-values.html">the survey in preparation</a>. The solver documents <a href="{{repository}}/blob/main/code/DISTANCE-MODEL.md">its linear-distance model ↗</a>.</p>
+    </section>
+    {{related circulant-colourings.html restricted-numbers.html certified-values.html}}

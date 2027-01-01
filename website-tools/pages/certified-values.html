@@ -1,0 +1,48 @@
+title: Certified circulant and distance Ramsey numbers — Ramsey
+description: A survey in preparation on circulant and distance Ramsey numbers: colourings, computational exclusions, LRAT proofs verified by a separate program, and open cases.
+section: research
+crumb: Certified Ramsey values
+summary: How the circulant and distance values are proved and checked.
+heading: Certified circulant and distance Ramsey numbers
+lead: Restrict the Ramsey problem to two families of colourings, and ask for the exact answer. For each value we want either a colouring or a proof that anyone can check.
+---
+    <section class="wrap section" aria-labelledby="motivation-title">
+      <p class="status-label">Survey in preparation · state of {{restricted_date}}</p>
+      <h2 id="motivation-title">Why these numbers</h2>
+      <div class="note-columns"><p>Many of the best lower bounds on Ramsey numbers come from circulant and distance colourings. Their exact values tell us how far these families can go, and so when it is worth looking elsewhere.</p><p>The values are spread over sixty years of papers, and most of them rest on a computer search that the reader cannot repeat easily. We collect them, compute them again, and attach to each one the evidence that supports it. The page is preliminary, and it changes as new proofs are completed.</p></div>
+    </section>
+    <section class="section wrap" aria-labelledby="families-title">
+      <h2 id="families-title">Two families, two numbers</h2>
+      <div class="note-columns"><p>In a <strong>circulant</strong> colouring the vertices lie on a circle, and the colour of an edge depends only on the circular distance between its ends. In a <strong>distance</strong> colouring the vertices lie on a line, and the colour depends only on the difference between their labels.</p><p>Every circulant colouring is also a distance colouring, so the circulant number R<sub>C</sub>, the distance number R<sub>D</sub> and the Ramsey number R satisfy R<sub>C</sub>(m,n) ≤ R<sub>D</sub>(m,n) ≤ R(m,n). You can <a href="circulant-colourings.html">build a circulant colouring</a> and <a href="distance-colourings.html">continue on the line</a>.</p></div>
+    </section>
+    <section class="results-section" id="values" aria-labelledby="values-title"><div class="wrap section">
+      <div class="table-header"><h2 id="values-title">Selected values</h2><a class="text-link" href="restricted-numbers.html">All the values and their evidence <span aria-hidden="true">→</span></a></div>
+      <div class="table-scroll"><table class="data-table highlights-table"><caption class="sr-only">Selected circulant and distance Ramsey numbers with their evidence</caption><thead><tr><th scope="col">(m,n)</th><th scope="col">Circulant number R<sub>C</sub></th><th scope="col">Distance number R<sub>D</sub></th><th scope="col">Ramsey number R(m,n)</th></tr></thead><tbody>
+{{highlight_rows}}
+      </tbody></table></div>
+      <p class="section-lead">The complete table contains {{circulant_values}} circulant and {{distance_values}} distance numbers. The two numbers are equal for {{equal_pairs}} pairs. They differ, by one, for {{different_list}}. Most of the values were known before this work; our contribution is to recompute them and to provide proofs that can be checked.</p>
+    </div></section>
+    <section class="section wrap" aria-labelledby="existence-title">
+      <h2 id="existence-title">A colouring, or a proof that none exists</h2>
+      <div class="note-columns"><p><strong>Existence.</strong> A colouring on t vertices proves that the number is at least t+1. The certificate is the list of the blue distances. We have {{colourings}} of them, one for each lower bound, and a short program checks them all.</p><p><strong>Non-existence.</strong> The other side is harder: we must show that no colouring of the family exists on more vertices. We give each distance a Boolean variable, blue or red, and write one clause for each clique that must be avoided. A satisfiability solver either finds a colouring or proves that there is none.</p></div>
+    </section>
+    <section class="section wrap" id="orders" aria-labelledby="orders-title">
+      <h2 id="orders-title">One order is enough on the line</h2>
+      <div class="note-columns"><p>Removing the last vertex of a distance colouring leaves a distance colouring. So if none exists on t vertices, none exists on more, and one excluded order settles the distance number.</p><p>The circle behaves differently, because removing a vertex breaks the symmetry. For (4,4) there is no circulant colouring on 14, 15 or 16 vertices, but there is one on 17. To settle a circulant number we must therefore exclude every order up to a known upper bound, unless the distance number already excludes it.</p></div>
+    </section>
+    <section class="section wrap" id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Certified and reproduced</h2>
+      <div class="note-columns"><p>{{evidence certified}}<br>When the solver excludes an order, it also writes its proof in the LRAT format, in which each step names the clauses that justify it. The certificate contains the clauses, the set of vertices behind each clause, and the proof. One program checks that the clauses are correct, and another checks the proof. Neither trusts the search. The certificate for the distance colourings with (m,n) = (6,6) was obtained by Artus Krohn-Grimberghe, and we verified it.</p><p>{{evidence reproduced}}<br>Different programs gave the same value, at least twice. This makes an error unlikely, but the reader still has to trust the programs. A reproduced value becomes certified when every exclusion that it needs has a verified proof.</p></div>
+      <p class="section-lead">{{both_proof_by_hand_Word}} values have a proof by hand, the largest being R<sub>C</sub>(3,7) = 22. The labels are explained <a href="restricted-numbers.html#evidence">next to the table</a>.</p>
+    </section>
+    <section class="section wrap" id="open" aria-labelledby="open-title">
+      <h2 id="open-title">What is missing</h2>
+      <div class="note-columns"><p><strong>Open cases.</strong> For {{open_list}} we know only a lower bound. A proof that no distance colouring exists on {{open_orders}} vertices, respectively, would settle them.</p><p><strong>Missing certificates.</strong> They are missing for {{missing_both}} in both families, and for the distance numbers of {{missing_distance_only}}. For {{not_recomputed_list}} we only have the published values. The searches are in progress.</p></div>
+    </section>
+    <section class="section wrap" id="check" aria-labelledby="check-title">
+      <h2 id="check-title">Check the colourings</h2>
+      <p class="section-lead">The colourings behind the lower bounds are available. <a href="certificates/circulant-distance/colourings.csv" download>Download the {{colourings}} colourings</a> and <a href="certificates/circulant-distance/check_colourings.py" download>the checker</a>, put them in the same folder, and run:</p>
+      <pre><code>python3 check_colourings.py</code></pre>
+      <p class="section-lead">The proofs of non-existence are not available yet. They will be archived publicly with the survey.</p>
+    </section>
+    {{related restricted-numbers.html method.html distance-colourings.html}}

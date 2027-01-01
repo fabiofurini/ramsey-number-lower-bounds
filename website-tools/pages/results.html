@@ -1,0 +1,42 @@
+title: Lower bounds through circulant graphs — Ramsey
+description: The paper on circulant graphs: {{paper_bounds}} improved lower bounds on R(3,n) at the time of submission, {{paper_new_word}} new circulant Ramsey numbers, and a certificate for each construction.
+section: research
+crumb: Two-colour lower bounds
+summary: The paper: {{paper_bounds}} bounds on R(3,n) and {{paper_new_word}} new circulant values.
+heading: Lower bounds through circulant graphs
+lead: The results of our paper on two-colour Ramsey numbers, as they were reported, with a certificate for every construction.
+scripts: data.js results.js
+---
+    <section class="wrap section paper-identity" aria-label="The paper">
+      <div><p class="status-label">Submitted manuscript, 2026</p><h2><cite>{{paper_title}}</cite></h2><p class="paper-authors">{{paper_authors}}</p><p>{{paper_status}} <a href="{{paper_link}}">{{paper_link_label}}&nbsp;↗</a> · <a href="resources.html#papers">BibTeX</a></p></div>
+      <div><p><strong>Question.</strong> A graph without blue triangles and without red cliques on n vertices gives a lower bound on R(3,n). How large can such a graph be if it is circulant?</p>
+        <p><strong>Method.</strong> We formulate the search as an integer program with one variable per distance and solve it by branch-and-cut, with an exact search for forbidden cliques. <a href="method.html">Read the method</a></p>
+        <p><strong>Findings.</strong> {{paper_bounds}} improved lower bounds at the time of submission, on up to {{paper_largest}} vertices, and {{paper_new_word}} new <a href="#circulant-values">circulant Ramsey numbers</a>.</p></div>
+    </section>
+    <section class="wrap"><p class="correction" id="update"><strong>Update, {{best_date}}.</strong> The bounds were the best known when the paper was submitted, in August 2026. Since then, {{improved}} of the {{paper_bounds}} have been improved: {{by_liu}} by <a href="https://github.com/jamesal1/ramsey_records">J. A. Liu</a>, with {{liu_cayley}} Cayley graphs on general groups and one bicirculant graph, and R(3,33) by <a href="https://zenodo.org/records/24482782">S. Suresh Kannan</a>, with a circulant graph. The bounds for n = {{still_best}} are still the best we know of. With the checker of the paper we have verified Liu’s graphs for n = {{liu_checked}}; the other graphs we have not verified. <a href="lower-bounds.html">See the current bounds and their sources →</a></p>
+      <div class="reference-jumps"><a href="#paper-results" id="browse-results">Browse all {{paper_bounds}} results ↓</a><a href="certificates/results.csv" download>Download results as CSV ↓</a></div></section>
+    <section class="results-section" id="results" aria-labelledby="results-title"><div class="wrap section">
+      <h2 id="results-title">Every bound has a graph behind it</h2>
+      <p class="section-lead">A verified graph on t vertices proves R(3,n) ≥ t+1. Choose a result to see the colour of each distance.</p>
+      <div class="result-feature" id="result-explorer" hidden>
+        <div class="result-story"><label class="field-label" for="result-select">Explore a result from the paper</label><select id="result-select"></select><p class="result-formula" id="result-formula"></p><p id="result-explanation"></p><div class="result-metrics"><div><strong id="result-order"></strong><span>vertices</span></div><div><strong id="result-edges"></strong><span>edges in total</span></div><div><strong id="result-distances"></strong><span>distance classes</span></div></div><a id="certificate-link" class="button primary" download>Download certificate <span aria-hidden="true">↓</span></a><p class="small muted">DIMACS format · The file describes the red graph; the blue graph is its complement.</p></div>
+        <div class="distance-panel"><div class="panel-top"><p class="field-label">The colouring’s fingerprint</p><span id="distance-total" class="mono"></span></div><div id="result-grid" class="result-grid" aria-label="Distance class colours of the certificate"></div><p id="distance-info" class="distance-info" aria-live="polite">Each cell is a circular distance. Select one to inspect its role.</p><div class="grid-legend"><span><i class="swatch red"></i> <span>Red: avoids K<sub id="red-target">37</sub></span></span><span><i class="swatch blue"></i> <span>Blue: avoids K<sub>3</sub></span></span></div></div>
+      </div>
+      <noscript><p class="page-context">All {{paper_bounds}} results and their certificate downloads are available below. Enable JavaScript to inspect distance colours interactively.</p></noscript>
+      <div class="table-header" id="paper-results"><h3>The {{paper_bounds}} lower bounds of the paper</h3><a href="certificates/results.csv" download class="text-link">Download as CSV <span aria-hidden="true">↓</span></a></div>
+      <div class="table-scroll"><table class="paper-results-table"><caption class="sr-only">Lower bounds for R(3,n) reported in the paper</caption><thead><tr><th scope="col">Ramsey number</th><th scope="col">Vertices</th><th scope="col">Lower bound of the paper</th><th scope="col">Best known now</th><th scope="col"><span class="sr-only">Certificate</span></th></tr></thead><tbody id="results-table">
+{{paper_rows}}
+      </tbody></table></div>
+      <button id="expand-results" hidden type="button" class="button secondary expand-results" aria-expanded="false" aria-controls="results-table">Show all {{paper_bounds}} results <span aria-hidden="true">↓</span></button>
+      <p class="source-note">The bounds are those reported in the paper and in the <a href="{{repository}}/blob/main/lower-bounds/ramsey-number-lower-bounds.md">project repository</a>; they do not change. The column “Best known now” was checked on {{best_date}}; most of the recent results have not been peer reviewed. The certificates establish lower bounds, not exact values of unrestricted Ramsey numbers.</p>
+    </div></section>
+    <section class="section wrap" id="circulant-values" aria-labelledby="circulant-values-title">
+      <h2 id="circulant-values-title">{{paper_new_Word}} new circulant Ramsey numbers</h2>
+      <div class="split">
+        <div class="table-scroll"><table class="data-table new-values-table"><caption class="sr-only">New circulant Ramsey numbers reported in the paper</caption><thead><tr><th scope="col">Number</th><th scope="col">Value</th><th scope="col">Colouring</th><th scope="col">Current evidence</th></tr></thead><tbody>
+{{paper_new_rows}}
+        </tbody></table></div>
+        <div class="split-text"><p>R<sub>C</sub>(3,n) is one more than the largest number of vertices of a circulant colouring with no blue triangle and no red clique on n vertices. The paper determines it for n = 13, …, 20.</p><p>For each value, the colouring proves the lower bound. The upper bound comes from the solver, which excluded all the larger orders up to a known bound on R(3,n).</p><p>The circulant study of the paper contains {{paper_circulant}} values: these {{paper_new_word}}, {{paper_reproduced_word}} known values obtained again, and {{paper_baseline_word}} classical ones. <a href="restricted-numbers.html">All the values are in the table of circulant and distance numbers.</a></p></div>
+      </div>
+    </section>
+    {{related lower-bounds.html method.html resources.html}}

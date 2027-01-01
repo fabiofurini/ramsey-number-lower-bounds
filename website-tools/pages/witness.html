@@ -1,0 +1,19 @@
+title: Witness viewer — Ramsey
+description: Inspect an explicit Ramsey colouring: blue and red graphs, distance classes, lower bound, source and certificate.
+section: explore
+crumb: Witness viewer
+summary: One colouring in detail.
+scripts: witness-data.js graph.js witness.js
+---
+    <noscript><section class="wrap witness-error"><h1>This viewer needs JavaScript.</h1><p>The <a href="gallery.html">gallery</a> shows the graphs as images, and the <a href="restricted-numbers.html">table of circulant and distance numbers</a> links to the graph files.</p></section></noscript>
+    <section class="wrap witness-error" id="witness-error" hidden><h1>Choose a construction.</h1><p>Open a graph from the <a href="restricted-numbers.html">table of circulant and distance numbers</a> or from the <a href="gallery.html">gallery</a>.</p></section>
+    <section class="wrap witness-page" id="witness-content" hidden>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a id="witness-back" href="restricted-numbers.html">Circulant &amp; distance numbers</a></li><li aria-current="page" id="witness-crumb">Witness viewer</li></ol></nav>
+      <div class="witness-heading"><div><h1 id="witness-title">Witness graph</h1><p id="witness-condition"></p></div><strong id="witness-bound"></strong></div>
+      <dl class="witness-facts"><div><dt>Parameters</dt><dd id="witness-parameters"></dd></div><div><dt>Family</dt><dd id="witness-family"></dd></div><div><dt>Vertices</dt><dd id="witness-order"></dd></div><div><dt>Lower bound</dt><dd id="witness-lower"></dd></div><div><dt>Table</dt><dd><a id="witness-row" href="restricted-numbers.html">Circulant &amp; distance numbers</a></dd></div><div><dt>Certificate</dt><dd><a id="witness-download" download>Download</a></dd></div></dl>
+      <div class="witness-toolbar"><label for="witness-edges">Show</label><select id="witness-edges"><option value="blue">Blue graph</option><option value="red">Red graph</option><option value="both">Both colours</option></select><div class="witness-zoom-controls"><button id="witness-zoom-out" type="button" aria-label="Zoom out">−</button><output id="witness-zoom">100%</output><button id="witness-zoom-in" type="button" aria-label="Zoom in">+</button><button id="witness-reset-view" type="button">Reset view</button></div><button class="button primary" id="witness-image" type="button">Download graph image ↓</button></div>
+      <div class="witness-scroll"><svg id="witness-graph" viewBox="0 0 900 900" role="img" aria-label="Witness graph"></svg></div>
+      <div class="witness-caption"><span id="witness-counts"></span><span id="witness-visible-edges"></span></div>
+      <div class="witness-details"><section><h2>Why this is a witness</h2><p id="witness-explanation"></p><p id="witness-limit"></p><p id="witness-provenance" class="small muted"></p><p><a id="witness-edit" class="text-link" href="circulant-colourings.html">Edit this colouring <span aria-hidden="true">→</span></a></p></section><section><h2>Distance classes</h2><p id="witness-distance-count"></p><div id="witness-distances" class="distance-controls"></div><p id="witness-distance-info" aria-live="polite"></p></section></div>
+      <section class="witness-red-section" aria-labelledby="witness-red-title"><div class="witness-red-heading"><div><h2 id="witness-red-title">The red complement</h2><p id="witness-red-condition"></p></div><button class="button secondary" id="witness-red-image" type="button">Download red graph image ↓</button></div><div class="witness-scroll"><svg id="witness-red-graph" class="witness-static-graph" viewBox="0 0 900 900" role="img" aria-label="Red complement of the witness graph"></svg></div><p id="witness-red-summary" class="witness-instruction"></p></section>
+    </section>

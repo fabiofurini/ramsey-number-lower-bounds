@@ -1,0 +1,25 @@
+title: Best known lower bounds on R(3,n) — Ramsey
+description: The best lower bounds that we know of for {{paper_bounds}} Ramsey numbers R(3,n), with construction, authors, source, date and our own checks.
+section: numbers
+crumb: Best known lower bounds
+summary: The current bounds on R(3,n), next to those of our paper.
+heading: Best known lower bounds
+lead: The table covers {{paper_bounds}} numbers: R(3,n) for n from 24 to 49, except n = 27. These are the numbers studied in our paper, and we follow how their bounds change.
+---
+    <section class="section wrap" aria-labelledby="table-title">
+      <div class="table-header"><h2 id="table-title">Lower bounds on R(3,n)</h2><a href="data/best-known-lower-bounds.csv" download class="text-link">Download as CSV <span aria-hidden="true">↓</span></a></div>
+      <div class="table-scroll"><table class="data-table bounds-table" id="best-known-table"><caption class="sr-only">Best known lower bounds on R(3,n), compared with the bounds of our paper</caption><thead><tr><th scope="col">Number</th><th scope="col">Best known</th><th scope="col">Our paper</th><th scope="col">Construction</th><th scope="col">Authors</th><th scope="col">Source</th><th scope="col">Date</th><th scope="col">Checked by us</th></tr></thead><tbody>
+{{best_rows}}
+      </tbody></table></div>
+      <p class="source-note">Best known to us on {{best_date}}. “Date” is the date of the result, not of our check.</p>
+    </section>
+    <section class="section wrap notes" aria-labelledby="reading-title">
+      <h2 id="reading-title">How to read the table</h2>
+      <div class="note-columns">
+        <p><strong>Scope.</strong> This is not a database of all Ramsey numbers. For smaller parameters see the <a href="classical-numbers.html">classical numbers</a>; for a wide and frequently updated collection see the <a href="https://www.ramseygraphs.org/numbers">Ramsey Graph Repository ↗</a>, and for the literature <a href="{{survey}}">Radziszowski’s survey ↗</a>.</p>
+        <p><strong>Sources.</strong> A preprint is a manuscript that is publicly available and not yet published in a journal. Repository and Zenodo records are graphs made public by their authors, without peer review.</p>
+        <p><strong>Checked by us.</strong> “Yes” means that we ran the <a href="method.html#verification">independent checker</a> on the graph. We have checked Liu’s graphs for n = {{liu_checked}}. “No” means only that we have not done it: it is not a doubt about the result.</p>
+        <p><strong>Comparison.</strong> The third column keeps the bounds of our paper, which do not change, and the difference from the current ones. {{improved}} of them have been improved since August 2026; those for n = {{still_best}} are still the best we know of.</p>
+      </div>
+    </section>
+    {{related results.html classical-numbers.html resources.html}}

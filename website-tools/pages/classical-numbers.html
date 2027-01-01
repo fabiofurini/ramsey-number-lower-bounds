@@ -1,0 +1,41 @@
+title: Classical Ramsey numbers — Ramsey
+description: Exact two-colour Ramsey numbers, selected open cases and recent lower bounds, with dates and sources.
+section: numbers
+crumb: Classical Ramsey numbers
+summary: The exact values and selected open cases.
+heading: Classical Ramsey numbers
+lead: R(m,n) is the smallest number of vertices for which every red–blue colouring of the edges of a complete graph contains a blue clique on m vertices or a red clique on n vertices.
+---
+    <section class="section wrap" id="ordinary" aria-labelledby="ordinary-title">
+      <h2 id="ordinary-title">Known exact values</h2>
+      <div class="split">
+        <div class="table-scroll"><table class="data-table exact-values-table" id="ordinary-values"><caption class="sr-only">Known nontrivial exact two-colour Ramsey numbers in survey revision 18</caption><thead><tr><th scope="col">Ramsey number</th><th scope="col">Exact value</th></tr></thead><tbody>
+{{ordinary_exact}}
+        </tbody></table></div>
+        <div class="split-text">
+          <p>These are the {{exact_ordinary_word}} nontrivial exact values with two colours listed in Table Ia of Radziszowski’s survey, up to exchanging the two parameters.</p>
+          <p><strong>Symmetry.</strong> Exchanging the two colours gives R(m,n) = R(n,m), so we always write the smaller parameter first.</p>
+          <p><strong>Elementary family.</strong> R(2,n) = n: a colouring without a red clique on n vertices needs a blue edge, as soon as there are n vertices. For this reason the table starts from m = 3.</p>
+          <p class="source-note">Source: Stanisław P. Radziszowski, <a href="https://doi.org/10.37236/21"><cite>Small Ramsey Numbers</cite></a>, <cite>The Electronic Journal of Combinatorics</cite>, Dynamic Survey DS1, revision 18, 24 April 2026, §2.1, Table Ia. <a href="{{survey}}#page=6">Read the survey table ↗</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap notes" aria-labelledby="bounds-title">
+      <h2 id="bounds-title">Lower and upper bounds</h2>
+      <div class="note-columns"><p><strong>A lower bound needs one graph.</strong> A colouring on t vertices that avoids both cliques shows that t vertices are not enough, so R(m,n) ≥ t+1. Anyone can check it. Try it with <a href="circulant-colourings.html">the colouring on 17 vertices for R(4,4)</a>.</p><p><strong>An upper bound concerns every graph.</strong> To prove R(m,n) ≤ t we must show that no colouring on t vertices avoids both cliques. This is usually much harder, and for most parameters the two bounds do not meet.</p></div>
+    </section>
+    <section class="section wrap" id="open-cases" aria-labelledby="open-title">
+      <h2 id="open-title">Some small cases are still open</h2>
+      <p class="section-lead">Selected intervals from the same revision of the survey. These are bounds, not exact values.</p>
+      <div class="reference-bound-cards">{{ordinary_open}}</div>
+      <p class="source-note">See <a href="{{survey}}#page=6">Tables Ia and Ib</a> of the survey. Last checked on {{ordinary_date}}.</p>
+    </section>
+    <section class="section wrap" id="after-the-survey" aria-labelledby="newer-title">
+      <h2 id="newer-title">Bounds newer than the survey</h2>
+      <p class="section-lead">For {{newer_bounds_word}} of the numbers that we use on this website, a better lower bound has appeared since April 2026. The other intervals on the website are those of the survey.</p>
+      <div class="table-scroll"><table class="data-table newer-table"><caption class="sr-only">Ramsey numbers whose lower bound has improved since the survey</caption><thead><tr><th scope="col">Ramsey number</th><th scope="col">Survey, April 2026</th><th scope="col">Current</th><th scope="col">Source of the new lower bound</th><th scope="col">Last checked</th></tr></thead><tbody>
+{{ordinary_newer}}
+      </tbody></table></div>
+      <p class="source-note">These sources are public records, not peer-reviewed papers. <a href="data/ordinary-ramsey-numbers.csv" download>Download the intervals with their sources, CSV ↓</a></p>
+    </section>
+    {{related restricted-numbers.html lower-bounds.html circulant-colourings.html}}
