@@ -163,7 +163,6 @@ class Data:
             equal_pairs=len(exact) - len(differ), different_pairs=len(differ),
             different_list=listed([f"({r['m']},{r['n']})" for r in differ]),
             not_recomputed_both=listed(pairs(lambda r: r['circulant_evidence'] == r['distance_evidence'] == 'not recomputed')),
-            not_recomputed_distance_only=listed(pairs(lambda r: r['distance_evidence'] == 'not recomputed' != r['circulant_evidence'])),
             open_list=listed([f"R<sub>D</sub>({r['m']},{r['n']})" for r in rows if r['distance_evidence'] == 'open']),
             open_orders=listed([r['distance_number'].removeprefix('>=') for r in rows if r['distance_evidence'] == 'open']),
             missing_both=listed(both),
