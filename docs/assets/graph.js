@@ -111,7 +111,8 @@
     }
     for(let v=0;v<n;v++){
       target.append(svg('circle',{cx:x(v),cy:y,r:witness.includes(v)?7:4.5,class:'vertex-dot'}));
-      target.append(svg('text',{x:x(v),y:y+25,'text-anchor':'middle',class:'vertex-label'},v));
+      // Many vertices: number every fifth one. Red arcs alone hang below the line, so their numbers go above it.
+      if(n<=35||v%5===0&&v<n-3||v===n-1)target.append(svg('text',{x:x(v),y:display==='red'?y-16:y+25,'text-anchor':'middle',class:'vertex-label'},v));
     }
     if(display!=='red')target.append(svg('text',{x:50,y:32,class:'linear-colour-label',fill:'#2e5e86'},'BLUE · ABOVE THE LINE'));
     if(display!=='blue')target.append(svg('text',{x:50,y:display==='red'?285:502,class:'linear-colour-label',fill:'#992d43'},'RED · BELOW THE LINE'));

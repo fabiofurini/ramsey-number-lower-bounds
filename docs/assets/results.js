@@ -41,9 +41,10 @@
   function setExpanded(expanded){
     tableRows.forEach((tr,i)=>{tr.hidden=!expanded&&i>=6;});
     $('expand-results').setAttribute('aria-expanded',String(expanded));
-    $('expand-results').textContent=expanded?'Show fewer ↑':'Show all 25 results ↓';
+    $('expand-results').textContent=expanded?'Show fewer ↑':`Show all ${tableRows.length} results ↓`;
   }
   $('browse-results').addEventListener('click',()=>setExpanded(true));
+  addEventListener('hashchange',()=>{if(location.hash==='#paper-results')setExpanded(true);});
   if(location.hash==='#paper-results')setExpanded(true);
   $('expand-results').addEventListener('click',()=>{
     const expanded=$('expand-results').getAttribute('aria-expanded')==='true';

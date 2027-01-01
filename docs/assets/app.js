@@ -3,10 +3,11 @@ const linearDistance = document.body.dataset.colouring === 'linear';
 const metric = linearDistance ? 'linear' : 'circular';
 const classCount = n => linearDistance ? n-1 : Math.floor(n/2);
 const liftDistances = (n,red) => Array.from({length:n-1},(_,i)=>i+1).filter(d=>red.includes(Math.min(d,n-d)));
-const demoData = linearDistance ? {...RAMSEY_DATA, examples:RAMSEY_DATA.examples.map(e=>({...e,redDistances:liftDistances(e.order,e.redDistances),description:e.description+' Shown as a linear-distance colouring; distances d and t−d can now be edited independently.'}))} : RAMSEY_DATA;
+const demoData = linearDistance ? {...RAMSEY_DATA, examples:[...RAMSEY_DATA.examples.map(e=>({...e,redDistances:liftDistances(e.order,e.redDistances),description:e.description+' Shown as a linear-distance colouring; distances d and t−d can now be edited independently.'})),
+  // The distance colouring on 52 vertices is not circulant: it comes from the data of the witness viewer.
+  ...RAMSEY_WITNESSES.filter(w=>w.family==='distance'&&w.order<=56).map(w=>({...w,description:`A distance colouring that is not circulant. No circulant colouring for (${w.m},${w.n}) has as many vertices.`}))].sort((a,b)=>a.order-b.order)} : RAMSEY_DATA;
 const reference = new Set(linearDistance ? liftDistances(17,RAMSEY_DATA.small.redDistances) : RAMSEY_DATA.small.redDistances);
 const drawGraph = (target,options) => RamseyGraph.render(target,{...options,layout:metric});
-drawGraph(document.getElementById('hero-graph'),{n:17,redDistances:reference,size:500,hero:true});
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -20,8 +21,25 @@ drawGraph(document.getElementById('hero-graph'),{n:17,redDistances:reference,siz
     const target=document.createElement('span');target.textContent=`R(${e.m},${e.n})`;
     button.append(count,target);button.addEventListener('click',()=>selectExample(String(e.order)));$('example-shortcuts').append(button);
   });
-  let key = new URLSearchParams(location.search).get('example') || '17';
-  if(!configurations[key])key='17';
+  const parameters=new URLSearchParams(location.search);
+  // ?t=…&m=…&n=…&blue=… describes a colouring that comes from the other laboratory or from the witness viewer.
+  function receivedColouring(){
+    const [n,m,k]=['t','m','n'].map(name=>Number(parameters.get(name))),integer=(x,low,high)=>Number.isInteger(x)&&x>=low&&x<=high;
+    if(!parameters.has('blue')||!integer(n,5,56)||!integer(m,2,20)||!integer(k,2,20))return null;
+    const blue=parameters.get('blue').split(',').filter(Boolean).map(Number);
+    if(!blue.every(d=>integer(d,1,classCount(n))))return null;
+    return {n,blueTarget:m,redTarget:k,red:Array.from({length:classCount(n)},(_,i)=>i+1).filter(d=>!blue.includes(d)),description:`The colouring that you brought here, on ${n} vertices, shown ${linearDistance?'on a line':'on a circle'}. Every edge has kept its colour.`};
+  }
+  function setCustom(configuration,label){
+    configurations.custom=configuration;
+    let option=$('example-select').querySelector('option[value="custom"]');
+    if(!option){option=document.createElement('option');option.value='custom';$('example-select').append(option);}
+    option.textContent=label;
+  }
+  let key = parameters.get('example') || '17';
+  const received=receivedColouring();
+  if(received){key='custom';setCustom(received,`Your colouring · ${received.n} vertices · R(${received.blueTarget},${received.redTarget})`);}
+  if(!Object.hasOwn(configurations,key))key='17';
   $('edge-display').value=configurations[key].n>17?'blue':'both';
   $('example-select').value=key;
   let red = new Set(configurations[key].red);
@@ -66,8 +84,24 @@ drawGraph(document.getElementById('hero-graph'),{n:17,redDistances:reference,siz
       controls.append(button);
     }
     drawGraph($('interactive-graph'),{n:c.n,redDistances:red,interactive:true,witness,onDistance:flip,display:$('edge-display').value});
+    drawTransfer();
     if(focusDistance)controls.querySelector(`[data-distance="${focusDistance}"]`)?.focus({preventScroll:true});
     else if(focusEdge)$('interactive-graph').querySelector(`[data-edge="${focusEdge}"]`)?.focus({preventScroll:true});
+  }
+  // A circulant colouring is always a distance colouring. The converse holds only when d and t−d agree for every d.
+  function drawTransfer(){
+    const c=configurations[key],link=$('transfer'),note=$('transfer-note');
+    const all=Array.from({length:c.n-1},(_,i)=>i+1),isRed=d=>red.has(linearDistance?d:Math.min(d,c.n-d));
+    const conflict=all.find(d=>isRed(d)!==isRed(c.n-d));
+    const blue=all.filter(d=>!isRed(d)&&(!linearDistance||d<=c.n/2));
+    if(conflict){
+      link.removeAttribute('href');link.setAttribute('aria-disabled','true');
+      const name=d=>`${d} is ${isRed(d)?'red':'blue'}`;
+      note.textContent=`This colouring is not circulant: distance ${name(conflict)} and ${name(c.n-conflict)}. On a circle with ${c.n} vertices they are the same distance.`;
+    }else{
+      link.href=`${linearDistance?'circulant':'distance'}-colourings.html?t=${c.n}&m=${c.blueTarget}&n=${c.redTarget}&blue=${blue.join(',')}#colouring`;link.removeAttribute('aria-disabled');
+      note.textContent=linearDistance?'Distances d and t−d agree for every d, so this colouring is circulant and can be drawn on a circle.':'Every circulant colouring is a distance colouring. The transfer keeps every edge, and distances d and t−d can then be changed separately.';
+    }
   }
   function flip(d){red.has(d)?red.delete(d):red.add(d);analysis=null;witness=[];witnessIndex=-1;drawExample();}
   function selectExample(value){key=value;$('example-select').value=key;$('edge-display').value=configurations[key].n>17?'blue':'both';red=new Set(configurations[key].red);analysis=null;witness=[];witnessIndex=-1;drawExample();}
@@ -109,10 +143,7 @@ drawGraph(document.getElementById('hero-graph'),{n:17,redDistances:reference,siz
   $('builder-order').addEventListener('input',event=>{builderOrder=Number(event.target.value);drawBuilder();});
   $('builder-use').addEventListener('click',()=>{
     const absent=Array.from({length:classCount(builderOrder)},(_,i)=>i+1).filter(distance=>!builderDistances.has(distance));
-    configurations.custom={n:builderOrder,blueTarget:4,redTarget:4,red:absent,description:`Your ${linearDistance?'linear-distance':'circulant'} graph on ${builderOrder} vertices is blue; its complement is red. Both colours are checked for cliques on four vertices.`};
-    let option=$('example-select').querySelector('option[value="custom"]');
-    if(!option){option=document.createElement('option');option.value='custom';$('example-select').append(option);}
-    option.textContent=`Your graph · ${builderOrder} vertices · R(4,4)`;
+    setCustom({n:builderOrder,blueTarget:4,redTarget:4,red:absent,description:`Your ${linearDistance?'linear-distance':'circulant'} graph on ${builderOrder} vertices is blue; its complement is red. Both colours are checked for cliques on four vertices.`},`Your graph · ${builderOrder} vertices · R(4,4)`);
     selectExample('custom');document.getElementById('colouring').scrollIntoView({behavior:'smooth',block:'start'});
   });
   drawBuilder();
