@@ -4,7 +4,7 @@ m,n,circulant_number,circulant_evidence,circulant_first_source,distance_number,d
 3,5,14,proof by hand,Kalbfleisch (1965),14,proof by hand,14,14
 3,6,17,proof by hand,Kalbfleisch (1965),17,certified,18,18
 3,7,22,proof by hand,Kalbfleisch (1965),22,certified,23,23
-3,8,27,certified,Kalbfleisch (1965),27,certified,28,28
+3,8,27,proof by hand,Kalbfleisch (1965),27,certified,28,28
 3,9,36,certified,Kalbfleisch (1965),36,certified,36,36
 3,10,39,certified,Harborth and Krause (2003),39,certified,40,41
 3,11,46,certified,Harborth and Krause (2003),46,certified,47,50
@@ -12,8 +12,8 @@ m,n,circulant_number,circulant_evidence,circulant_first_source,distance_number,d
 3,13,58,certified,Coniglio et al. (2026),58,certified,61,68
 3,14,64,certified,Coniglio et al. (2026),64,certified,67,77
 3,15,73,certified,Coniglio et al. (2026),73,certified,74,87
-3,16,79,certified,Coniglio et al. (2026),79,reproduced,82,97
-3,17,92,certified,Coniglio et al. (2026),92,reproduced,93,109
+3,16,79,certified,Coniglio et al. (2026),79,not recomputed,82,97
+3,17,92,certified,Coniglio et al. (2026),92,not recomputed,93,109
 3,18,98,certified,Coniglio et al. (2026),>=98,open,101,120
 3,19,106,certified,Coniglio et al. (2026),>=106,open,109,132
 3,20,111,certified,Coniglio et al. (2026),>=111,open,115,145

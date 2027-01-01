@@ -2,7 +2,7 @@
   "base_url": "https://fabiofurini.github.io/ramsey-number-lower-bounds/",
   "repository": "https://github.com/fabiofurini/ramsey-number-lower-bounds",
   "survey_url": "https://www.cs.rit.edu/~spr/ElJC/sur.pdf",
-  "restricted_values_date": "2026-12-31",
+  "restricted_values_date": "2027-01-01",
   "navigation": [
     {"id": "explore", "label": "Explore", "home": "explore.html", "links": [
       ["explore.html", "Overview"],
