@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Layout, navigation and old addresses</title><pre id="report">Running…</pre><script>
+// Every page at six widths in both themes: no horizontal overflow, no overlapping menu. Then the menus with the keyboard, filters, transfers and old addresses.
+const pages=['index.html','explore.html','circulant-colourings.html','distance-colourings.html','gallery.html','witness.html?m=3&n=13','witness.html?m=4&n=8&family=distance','classical-numbers.html','restricted-numbers.html','lower-bounds.html','research.html','results.html','certified-values.html','multicolour.html','method.html','resources.html','known-numbers.html'];
+const lines=[],check=(ok,label)=>{if(!ok)throw Error(label);lines.push('PASS '+label);},wait=ms=>new Promise(r=>setTimeout(r,ms));
+function open(path,width=1280){return new Promise(resolve=>{const f=document.createElement('iframe');f.style=`width:${width}px;height:900px;border:0`;f.title=path;f.onload=()=>resolve(f);f.src='../../docs/'+path;document.body.append(f);});}
+const where=f=>f.contentWindow.location.href.split('/docs/')[1];
+(async()=>{
+ const saved=localStorage.getItem('ramsey-theme');
+ try{
+  for(const theme of ['light','dark']){
+   localStorage.setItem('ramsey-theme',theme);
+   for(const path of pages){
+    const f=await open(path),d=f.contentDocument,w=f.contentWindow;
+    if((d.documentElement.dataset.theme||'light')!==theme)throw Error(`${path}: ${theme} theme`);
+    for(const width of [375,760,768,900,901,1024,1280,1440,1920]){
+     f.style.width=width+'px';await wait(20);
+     const root=d.documentElement;
+     if(root.scrollWidth>width){
+      const wide=[...d.querySelectorAll('main *,header *,footer *')].filter(e=>e.getBoundingClientRect().right>width+1&&!e.closest('.linear-scroll,.witness-scroll,pre')).slice(0,3).map(e=>e.tagName+'.'+e.className);
+      throw Error(`${path} at ${width}px: ${root.scrollWidth}px wide, ${wide}`);}
+     const shown=[...d.querySelectorAll('.header-inner>*')].filter(e=>e.offsetHeight).map(e=>e.getBoundingClientRect());
+     for(let i=0;i<shown.length;i++)for(let j=i+1;j<shown.length;j++){const a=shown[i],b=shown[j];if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)throw Error(`${path} at ${width}px: the header overlaps`);}
+     if(width>900&&d.querySelector('.site-header').offsetHeight>90)throw Error(`${path} at ${width}px: the navigation wraps`);
+     const small=[...d.querySelectorAll('main :is(p,td,th,li,dd,dt,label,small,figcaption)')].find(e=>e.offsetHeight&&e.textContent.trim()&&parseFloat(w.getComputedStyle(e).fontSize)<12);
+     if(small)throw Error(`${path} at ${width}px: text below 12px: ${small.textContent.slice(0,40)}`);
+    }
+    check(true,`${path}: nine widths, ${theme} theme`);f.remove();
+   }
+  }
+  localStorage.setItem('ramsey-theme','light');
+  // Menus: one open at a time, Escape returns the focus, a click elsewhere closes them.
+  let f=await open('classical-numbers.html'),d=f.contentDocument,w=f.contentWindow;
+  const key=(target,k)=>target.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true}));
+  const menus=[...d.querySelectorAll('.site-nav details')];
+  check(menus.length===5&&menus[1].hasAttribute('data-current')&&d.querySelector('.site-nav a[aria-current=page]').textContent==='Classical Ramsey numbers','Current section and page');
+  for(const menu of menus){
+   menu.querySelector('summary').click();await wait(30);
+   check(menu.open&&menus.filter(m=>m.open).length===1,'One open menu: '+menu.querySelector('summary').firstChild.textContent);
+   const box=menu.querySelector('ul').getBoundingClientRect();check(box.left>=0&&box.right<=1280&&box.height>60,'The menu is inside the window');
+  }
+  const last=menus[4];last.querySelector('a').focus();key(last.querySelector('a'),'Escape');await wait(30);
+  check(!last.open&&d.activeElement===last.querySelector('summary'),'Escape closes the menu and returns the focus');
+  last.querySelector('summary').click();await wait(30);d.querySelector('main').click();check(!last.open,'A click elsewhere closes the menu');
+  const toggle=d.querySelector('.theme-toggle');toggle.click();check(d.documentElement.dataset.theme==='dark'&&localStorage.getItem('ramsey-theme')==='dark','Theme switch is stored');toggle.click();
+  f.style.width='375px';await wait(60);
+  const button=d.querySelector('.menu-toggle'),nav=d.getElementById('navigation');
+  check(w.getComputedStyle(nav).display==='none'&&button.offsetHeight>=40,'Small screen: closed menu and a large button');
+  button.click();check(nav.offsetHeight>200&&button.getAttribute('aria-expanded')==='true'&&menus[1].open,'The menu opens at the current section');
+  check([...nav.querySelectorAll('summary')].every(s=>s.offsetHeight>=44),'Touch targets of 44 pixels');
+  key(d.body,'Escape');check(w.getComputedStyle(nav).display==='none'&&d.activeElement===button,'Escape closes the small-screen menu');f.remove();
+  // Filters and links to rows.
+  f=await open('restricted-numbers.html#r-4-8');d=f.contentDocument;w=f.contentWindow;
+  const rows=[...d.querySelectorAll('#restricted-table tbody tr')],shown=()=>rows.filter(r=>!r.hidden).length,set=(id,v)=>{d.getElementById(id).value=v;d.getElementById(id).dispatchEvent(new w.Event('input',{bubbles:true}));};
+  check(shown()===31&&d.querySelector('tr:target').id==='r-4-8','Link to a row');
+  d.getElementById('filter-differ').click();check(shown()===2,'Filter: R_C and R_D differ for two pairs');d.getElementById('filter-differ').click();
+  set('filter-evidence','open');check(shown()===3,'Filter: three open cases');set('filter-family','circulant');check(shown()===0&&!d.getElementById('filter-empty').hidden,'Filter: no open circulant number');
+  set('filter-family','');set('filter-evidence','');set('filter-m','4');check(shown()===8,'Filter: m = 4');
+  w.location.hash='#r-3-13';await wait(60);check(!d.getElementById('r-3-13').hidden,'A link shows its row despite the filters');f.remove();
+  f=await open('gallery.html');d=f.contentDocument;w=f.contentWindow;const cards=[...d.querySelectorAll('.gallery-card')];
+  set('gallery-family','distance');check(cards.filter(c=>!c.hidden).length===1,'Gallery filter by family');set('gallery-family','');set('gallery-order','21-35');check(cards.filter(c=>!c.hidden).length===4,'Gallery filter by vertices');f.remove();
+  // Transfer between the laboratories.
+  f=await open('circulant-colourings.html?example=51');const href=f.contentDocument.getElementById('transfer').getAttribute('href');f.remove();
+  f=await open(href);d=f.contentDocument;check(d.getElementById('example-select').value==='custom'&&d.getElementById('blue-count').textContent==='0'&&d.getElementById('red-count').textContent==='0'&&d.getElementById('distance-controls').children.length===50,'From the circle to the line: the colouring stays valid');
+  const back=d.getElementById('transfer').getAttribute('href');f.remove();f=await open(back);d=f.contentDocument;
+  check(d.getElementById('blue-count').textContent==='0'&&d.getElementById('red-count').textContent==='0'&&d.getElementById('transfer').getAttribute('href')===href,'From the line to the circle and back: the same colouring');f.remove();
+  f=await open('circulant-colourings.html?t=17&m=4&n=4&blue=3,99');check(f.contentDocument.getElementById('example-select').value==='17','Invalid parameters are ignored');f.remove();
+  f=await open('witness.html?m=4&n=8&family=distance');const edit=f.contentDocument.getElementById('witness-edit').getAttribute('href');f.remove();
+  f=await open(edit);d=f.contentDocument;check(d.getElementById('red-count').textContent==='0'&&!d.getElementById('transfer').hasAttribute('href'),'From the viewer to the laboratory; not transferable to the circle');f.remove();
+  // Old addresses.
+  for(const [from,to] of [['index.html',''],['index.html#project',''],['index.html#explore','circulant-colourings.html'],['index.html#colouring','circulant-colourings.html#colouring'],['index.html#circulant-builder','circulant-colourings.html#circulant-builder'],['index.html?example=56','circulant-colourings.html?example=56'],['known-numbers.html',''],['known-numbers.html#ordinary','classical-numbers.html'],['known-numbers.html#circulant','restricted-numbers.html'],['known-numbers.html#circulant-proof-note','restricted-numbers.html#circulant-proof-note'],['known-numbers.html#computation','method.html#circulant-numbers'],['known-numbers/','known-numbers.html'],['results/','results.html'],['method/','method.html'],['multicolour/','multicolour.html'],['gallery/','gallery.html'],['certified-values/','certified-values.html'],['distance-colourings/','distance-colourings.html'],['results.html#paper-results',''],['certified-values.html',''],['witness.html?m=3&n=13','']]){
+   f=await open(from);await wait(250);check(where(f)===(to||from),`${from} → ${to||'unchanged'}`);
+   if(from.endsWith('#paper-results'))check(f.contentDocument.querySelectorAll('#results-table tr:not([hidden])').length===25,'The old link opens all the results');
+   f.remove();
+  }
+  lines.push('ALL CHECKS PASSED');
+ }catch(error){lines.push('FAIL '+error.message);}
+ if(saved===null)localStorage.removeItem('ramsey-theme');else localStorage.setItem('ramsey-theme',saved);
+ document.getElementById('report').textContent=lines.join('\n');
+})();
+</script></html>
