@@ -1,7 +1,7 @@
 m,n,circulant_number,circulant_evidence,circulant_first_source,distance_number,distance_evidence,ramsey_lower_bound,ramsey_upper_bound
-3,3,6,proof by hand,Kalbfleisch (1965),6,proof by hand,6,6
+3,3,6,proof by hand,Greenwood and Gleason (1955),6,proof by hand,6,6
 3,4,9,proof by hand,Kalbfleisch (1965),9,proof by hand,9,9
-3,5,14,proof by hand,Kalbfleisch (1965),14,proof by hand,14,14
+3,5,14,proof by hand,Greenwood and Gleason (1955),14,proof by hand,14,14
 3,6,17,proof by hand,Kalbfleisch (1965),17,certified,18,18
 3,7,22,proof by hand,Kalbfleisch (1965),22,certified,23,23
 3,8,27,proof by hand,Kalbfleisch (1965),27,certified,28,28
@@ -17,7 +17,7 @@ m,n,circulant_number,circulant_evidence,circulant_first_source,distance_number,d
 3,18,98,certified,Coniglio et al. (2026),>=98,open,101,120
 3,19,106,certified,Coniglio et al. (2026),>=106,open,109,132
 3,20,111,certified,Coniglio et al. (2026),>=111,open,115,145
-4,4,18,proof by hand,Kalbfleisch (1965),18,proof by hand,18,18
+4,4,18,proof by hand,Greenwood and Gleason (1955),18,proof by hand,18,18
 4,5,25,certified,Kalbfleisch (1965),25,certified,25,25
 4,6,34,certified,Harborth and Krause (2003),34,certified,36,40
 4,7,47,certified,Harborth and Krause (2003),47,certified,49,58
