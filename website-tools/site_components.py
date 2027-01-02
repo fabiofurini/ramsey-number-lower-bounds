@@ -9,7 +9,6 @@ EVIDENCE_TEXT = {
     'certified': 'A computer excluded every order that must be excluded and wrote a proof of each exclusion. '
                  'A separate program verified the proofs.',
     'reproduced': 'The value was obtained at least twice with different programs, but we do not have a complete set of certificates yet.',
-    'not recomputed': 'We only have the published value, from the computation that first gave it.',
     'open': 'Only the lower bound is known to us.',
 }
 

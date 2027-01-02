@@ -54,7 +54,7 @@ Run `build_site.py` after each of these, then the checks below.
 
 - **A best known bound has improved.** Edit its row in `best-known-lower-bounds.csv`: value, source, address, family, kind of record, date, whether we have checked it, date of the check. The bounds of the paper stay as they are. If the sentence about the improvements in `pages/results.html` no longer describes the sources, change it too.
 - **An ordinary bound has improved.** Edit `ordinary-ramsey-numbers.csv`. Keep the survey columns; they show what is newer than the survey.
-- **A circulant or distance value has new evidence.** Edit `values.csv` (labels: `proof by hand`, `certified`, `reproduced`, `not recomputed`, `open`; an open distance number is written `>=98`) and the date in `site.json`. The totals and the lists of missing cases follow.
+- **A circulant or distance value has new evidence.** Edit `values.csv` (labels: `proof by hand`, `certified`, `reproduced`, `open`; an open distance number is written `>=98`) and the date in `site.json`. The totals and the lists of missing cases follow.
 - **A new circulant or distance colouring.** Add it to `colourings.csv` and run `python3 docs/certificates/circulant-distance/check_colourings.py`. The viewer and the table show it; the gallery shows distance colourings up to 52 vertices.
 - **A three-colour colouring.** Copy the certificate to `docs/certificates/multicolour/`, check it with `verify.cpp`, and add a row to `bounds.csv`. Before calling a bound new, compare it with the [Ramsey Graph Repository](https://www.ramseygraphs.org/numbers) and with Beisel's copy construction.
 - **A paper.** Add it to `papers` in `site.json`, with its own authors.

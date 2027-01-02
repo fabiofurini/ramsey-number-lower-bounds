@@ -152,7 +152,7 @@ main>.section+.section{border-top:1px solid var(--line)}
 .evidence{display:inline-flex;align-items:baseline;gap:6px;font-size:13px;color:var(--text);white-space:nowrap;text-decoration:none}a.evidence:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .evidence:before{content:'';flex:none;width:9px;height:9px;border:1.5px solid var(--green);border-radius:50%;align-self:center}
 .evidence-proof-by-hand:before{background:var(--green);border-radius:1px}.evidence-certified:before{background:var(--green)}
-.evidence-reproduced:before{background:linear-gradient(90deg,var(--green) 50%,transparent 50%)}.evidence-not-recomputed:before{border-color:var(--muted)}
+.evidence-reproduced:before{background:linear-gradient(90deg,var(--green) 50%,transparent 50%)}
 .evidence-open:before{border:0;border-radius:0;height:2px;background:var(--red)}
 .evidence-list{margin:0}.evidence-list>div{padding:13px 0;border-top:1px solid var(--line)}.evidence-list>div:last-child{border-bottom:1px solid var(--line)}.evidence-list dt .evidence{font-size:15px;font-weight:600;color:var(--ink)}.evidence-list dd{margin:3px 0 0;font-size:15px;color:var(--text)}
 .evidence-list>div:target{background:var(--red-soft);box-shadow:-10px 0 var(--red-soft),10px 0 var(--red-soft)}

@@ -28,5 +28,5 @@ m,n,circulant_number,circulant_evidence,circulant_first_source,distance_number,d
 5,5,42,certified,Harborth and Krause (2003),42,certified,43,46
 5,6,57,certified,Harborth and Krause (2003),57,certified,59,85
 5,7,80,reproduced,Harborth and Krause (2003),80,reproduced,80,133
-5,8,101,not recomputed,Harborth and Krause (2003),101,not recomputed,101,193
+5,8,101,reproduced,Harborth and Krause (2003),101,reproduced,101,193
 6,6,102,certified,Harborth and Krause (2003),102,certified,102,160

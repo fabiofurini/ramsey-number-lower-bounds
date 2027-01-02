@@ -18,7 +18,7 @@ scripts: tables.js
       <div class="table-header"><h2 id="values-title">Values and evidence</h2><a href="certificates/circulant-distance/values.csv" download class="text-link">Download as CSV <span aria-hidden="true">↓</span></a></div>
       <form class="filters" id="table-filters" hidden>
         <label>First parameter <select id="filter-m"><option value="">any</option><option value="3">m = 3</option><option value="4">m = 4</option><option value="5">m = 5</option><option value="6">m = 6</option></select></label>
-        <label>Evidence <select id="filter-evidence"><option value="">any</option><option>proof by hand</option><option>certified</option><option>reproduced</option><option>not recomputed</option><option>open</option></select></label>
+        <label>Evidence <select id="filter-evidence"><option value="">any</option><option>proof by hand</option><option>certified</option><option>reproduced</option><option>open</option></select></label>
         <label>of <select id="filter-family"><option value="">either number</option><option value="circulant">the circulant number</option><option value="distance">the distance number</option></select></label>
         <label class="check"><input type="checkbox" id="filter-differ"> <span>only R<sub>C</sub> ≠ R<sub>D</sub></span></label>
         <button type="reset" class="button quiet">Show all</button>
@@ -40,7 +40,7 @@ scripts: tables.js
 {{evidence_rows}}
         </tbody></table></div>
       </div>
-      <p class="section-lead">The certificate for the distance colourings with (m,n) = (6,6) was obtained by Artus Krohn-Grimberghe, and we verified it. We have not recomputed the two values for {{not_recomputed_both}}; some of the searches are in progress. The open cases are {{open_list}}.</p>
+      <p class="section-lead">The certificate for the distance colourings with (m,n) = (6,6) was obtained by Artus Krohn-Grimberghe, and we verified it. Every value in the table has now been proved by hand, certified or reproduced. The open cases are {{open_list}}.</p>
       <aside class="reference-proof-note" id="circulant-proof-note"><strong>What does a colouring prove?</strong> A colouring on t vertices proves existence, hence the lower bound R<sub>C</sub>(m,n) ≥ t+1. Equality also requires excluding the larger orders, and the downloadable graph does not prove those exclusions. For example, the 57-vertex colouring gives R<sub>C</sub>(3,13) ≥ 58; the exclusion of the larger orders establishes R<sub>C</sub>(3,13) = 58. The colourings are available now. The proofs of the exclusions are not public yet: they will be archived with the survey. <a href="certified-values.html">How the exclusions are certified →</a></aside>
     </section>
 

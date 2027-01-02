@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
 RESTRICTED = DOCS / 'certificates/circulant-distance'
-EVIDENCE = ['proof by hand', 'certified', 'reproduced', 'not recomputed', 'open']
+EVIDENCE = ['proof by hand', 'certified', 'reproduced', 'open']
 WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split()
 # Fingerprints of the historical record: the results of the paper must not change when newer bounds appear.
 PAPER_BOUNDS_SHA256 = '53eb5b65fc02c3818217b69771e5f8f132f59b75ef33bdf9efb3f7fa9d9e8145'
@@ -152,7 +152,7 @@ class Data:
         exact = [r for r in rows if r['distance_evidence'] != 'open']
         differ = [r for r in exact if r['circulant_number'] != r['distance_number']]
         assert all(int(r['distance_number']) - int(r['circulant_number']) == 1 for r in differ)
-        missing = ('reproduced', 'not recomputed')
+        missing = ('reproduced',)
         both = pairs(lambda r: r['circulant_evidence'] in missing and r['distance_evidence'] in missing)
         paper, best = self.paper['results'], self.best
         new = [r for r in self.paper_circulant if r['status_in_paper'] == 'new']
@@ -162,7 +162,6 @@ class Data:
             circulant_values=len(rows), distance_values=len(exact), colourings=len(self.colourings),
             equal_pairs=len(exact) - len(differ), different_pairs=len(differ),
             different_list=listed([f"({r['m']},{r['n']})" for r in differ]),
-            not_recomputed_both=listed(pairs(lambda r: r['circulant_evidence'] == r['distance_evidence'] == 'not recomputed')),
             open_list=listed([f"R<sub>D</sub>({r['m']},{r['n']})" for r in rows if r['distance_evidence'] == 'open']),
             open_orders=listed([r['distance_number'].removeprefix('>=') for r in rows if r['distance_evidence'] == 'open']),
             missing_both=listed(both),

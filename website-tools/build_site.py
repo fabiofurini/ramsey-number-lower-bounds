@@ -108,7 +108,7 @@ def build():
         'paper_status': site['papers'][0]['status_detail'],
     }
     values |= {f'downloads_{key}': parts.downloads(rows) for key, rows in download_rows(site, c, output, archives).items()}
-    labels = {'certified', 'reproduced', 'open', 'proof by hand', 'not recomputed'}
+    labels = {'certified', 'reproduced', 'open', 'proof by hand'}
 
     def fill(text, extra):
         def replace(match):
